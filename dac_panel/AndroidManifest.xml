@@ -32,6 +32,9 @@
                 android:name="com.android.settings.category"
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
+                android:name="com.android.settings.order"
+                android:value="-182" />
+            <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/summary_empty" />
         </activity>
