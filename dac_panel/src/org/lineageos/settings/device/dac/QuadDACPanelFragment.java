@@ -112,6 +112,8 @@ public class QuadDACPanelFragment extends PreferenceFragment
                     disableExtraSettings();
                 }
                 scheduleStatusUpdate();
+                SettingsSwitchProvider.notifyChanged(getContext(),
+                        SettingsSwitchProvider.KEY_QUAD_DAC); //Vmax
                 return true;
             }
             if (preference.getKey().equals(Constants.MEDIA_VOLUME_STEPS_KEY)) {

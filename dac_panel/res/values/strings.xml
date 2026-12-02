@@ -58,6 +58,14 @@
     <string name="analog_volume_control">Analog Volume Control</string>
     <string name="analog_volume_control_summary">Adjust if hissing or too quiet</string>
     <string name="decibel_value"><xliff:g id="value" example="-14">%1$d</xliff:g> dB</string>
+    <string name="decibel_value_half"><xliff:g id="value" example="-35.5">%1$s</xliff:g> dB</string>
+
+    <!-- Vmax: dual speakers -->
+    <string name="dual_speakers">Dual speakers</string>
+    <string name="dual_speakers_intro">The earpiece is used as a second speaker. For stereo, rotate to landscape and set the volume to <xliff:g id="step" example="6">%1$d</xliff:g> or lower. Sound is mono in portrait and high volumes.</string>
+    <string name="dual_speakers_offset">Bottom speaker offset</string>
+    <string name="dual_speakers_offset_summary">Adjust bottom speaker to balance the stereo sound. Only affects low volumes, maximum volume is unchanged.</string>
+    <string name="dual_speakers_reset">Reset to defaults</string>
 
     <string name="media_volume_steps">Digital volume steps</string>
     <string name="media_volume_steps_default"><xliff:g id="steps" example="15">%1$d</xliff:g> steps (Android default)</string>

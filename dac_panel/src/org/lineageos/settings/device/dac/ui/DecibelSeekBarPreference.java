@@ -16,6 +16,7 @@ public class DecibelSeekBarPreference extends SeekBarPreference {
 
     private TextView label;
     private boolean tracking;
+    private boolean halfSteps;
 
     public DecibelSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -68,7 +69,16 @@ public class DecibelSeekBarPreference extends SeekBarPreference {
         }
     }
 
+    // Values in 0.5 dB units, shown with one decimal
+    public void setHalfSteps(boolean halfSteps) {
+        this.halfSteps = halfSteps;
+        notifyChanged();
+    }
+
     private String format(int value) {
+        if (halfSteps)
+            return getContext().getString(R.string.decibel_value_half,
+                    String.format(java.util.Locale.getDefault(), "%.1f", value / 2f));
         return getContext().getString(R.string.decibel_value, value);
     }
 }

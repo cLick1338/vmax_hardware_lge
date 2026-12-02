@@ -61,6 +61,7 @@ public class QuadDACTileService extends TileService {
                 setTileActive();
                 scheduleSubtitleUpdate();
             }
+            SettingsSwitchProvider.notifyChanged(this, SettingsSwitchProvider.KEY_QUAD_DAC); //Vmax
         } catch(Exception e) {}
     }
 

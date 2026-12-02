@@ -35,9 +35,48 @@
                 android:name="com.android.settings.order"
                 android:value="-182" />
             <meta-data
+                android:name="com.android.settings.keyhint"
+                android:value="quad_dac" />
+            <meta-data
+                android:name="com.android.settings.switch_uri"
+                android:value="content://org.lineageos.settings.device.dac.switches" />
+            <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/summary_empty" />
         </activity>
+
+        <!-- Vmax: dual speakers, right after the Quad DAC row -->
+        <activity
+            android:name=".DualSpeakersActivity"
+            android:label="@string/dual_speakers"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.EXTRA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_dual_speakers" />
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-183" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:value="@string/summary_empty" />
+            <meta-data
+                android:name="com.android.settings.keyhint"
+                android:value="dual_speakers" />
+            <meta-data
+                android:name="com.android.settings.switch_uri"
+                android:value="content://org.lineageos.settings.device.dac.switches" />
+        </activity>
+
+        <provider
+            android:name=".SettingsSwitchProvider"
+            android:authorities="org.lineageos.settings.device.dac.switches"
+            android:exported="true" />
 
         <service
             android:name=".QuadDACTileService"
