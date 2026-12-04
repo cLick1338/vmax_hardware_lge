@@ -62,7 +62,7 @@
 
     <!-- Vmax: dual speakers -->
     <string name="dual_speakers">Dual speakers</string>
-    <string name="dual_speakers_intro">The earpiece is used as a second speaker. For stereo, rotate to landscape and set the volume to <xliff:g id="step" example="6">%1$d</xliff:g> or lower. Sound is mono in portrait and high volumes.</string>
+    <string name="dual_speakers_intro">Uses the earpiece as a second speaker. For stereo sound, rotate to landscape and keep the volume at <xliff:g id="step" example="6">%1$d</xliff:g> or lower. At high volumes or in portrait, the sound is mono.</string>
     <string name="dual_speakers_offset">Bottom speaker offset</string>
     <string name="dual_speakers_offset_summary">Adjust bottom speaker to balance the stereo sound. Only affects low volumes, maximum volume is unchanged.</string>
     <string name="dual_speakers_reset">Reset to defaults</string>

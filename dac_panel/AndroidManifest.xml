@@ -45,7 +45,7 @@
                 android:value="@string/summary_empty" />
         </activity>
 
-        <!-- Vmax: dual speakers, right after the Quad DAC row -->
+        <!-- Vmax: dual speakers, right after the Quad DAC row (lower order = higher) -->
         <activity
             android:name=".DualSpeakersActivity"
             android:label="@string/dual_speakers"
@@ -61,7 +61,7 @@
                 android:value="com.android.settings.category.ia.sound" />
             <meta-data
                 android:name="com.android.settings.order"
-                android:value="-183" />
+                android:value="-181" />
             <meta-data
                 android:name="com.android.settings.summary"
                 android:value="@string/summary_empty" />

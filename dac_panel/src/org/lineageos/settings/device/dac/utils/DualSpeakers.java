@@ -13,7 +13,7 @@ public final class DualSpeakers {
     public static final String PROP_ENABLED = "persist.sys.vmax.dual_spk";
     public static final String PROP_OFFSET = "persist.sys.vmax.dual_spk_offset";
     public static final float BALANCE_DB = 35.5f; //earpiece sensitivity gap, as in AudioPolicy
-    public static final float DEFAULT_OFFSET = -BALANCE_DB;
+    public static final float DEFAULT_OFFSET = -38f;
     public static final float MIN_OFFSET = -48f;
     public static final float MAX_OFFSET = -20f;
 
