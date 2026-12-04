@@ -8,8 +8,9 @@ import android.media.AudioTrack;
 // Short rising scale, same on both channels, played as media (current volume, dual speakers path)
 public final class TestSound {
     private static final int RATE = 48000;
-    private static final double[] NOTES = { //C5 major scale up to C6
-            523.25, 587.33, 659.26, 698.46, 783.99, 880.00, 987.77, 1046.50 };
+    //C6 major scale up to C7: the earpiece hardly plays below ~1 kHz in free air
+    private static final double[] NOTES = {
+            1046.50, 1174.66, 1318.51, 1396.91, 1567.98, 1760.00, 1975.53, 2093.00 };
     private static final int NOTE_MS = 180;
     private AudioTrack track;
 
