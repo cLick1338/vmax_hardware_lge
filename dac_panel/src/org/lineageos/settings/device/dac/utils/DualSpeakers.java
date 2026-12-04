@@ -8,7 +8,7 @@ import android.os.SystemProperties;
 
 import java.util.Locale;
 
-// Dual speakers state: persisted in properties the audio HAL reads at start, pushed live via parameters
+// Dual speakers state: persisted in properties AudioPolicy reads at start, pushed live via parameters
 public final class DualSpeakers {
     public static final String PROP_ENABLED = "persist.sys.vmax.dual_spk";
     public static final String PROP_OFFSET = "persist.sys.vmax.dual_spk_offset";
