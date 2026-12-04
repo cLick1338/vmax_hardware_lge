@@ -66,6 +66,7 @@
     <string name="dual_speakers_offset">Bottom speaker offset</string>
     <string name="dual_speakers_offset_summary">Adjust bottom speaker to balance the stereo sound. Only affects low volumes, maximum volume is unchanged.</string>
     <string name="dual_speakers_reset">Reset to defaults</string>
+    <string name="dual_speakers_test_sound">Test sound</string>
 
     <string name="media_volume_steps">Digital volume steps</string>
     <string name="media_volume_steps_default"><xliff:g id="steps" example="15">%1$d</xliff:g> steps (Android default)</string>

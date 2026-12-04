@@ -19,8 +19,7 @@
         android:persistent="false"
         app:showSeekBarValue="true" />
 
-    <com.android.settingslib.widget.ButtonPreference
-        android:key="dual_speakers_reset"
-        android:title="@string/dual_speakers_reset" />
+    <org.lineageos.settings.device.dac.ui.TwoButtonPreference
+        android:key="dual_speakers_buttons" />
 
 </PreferenceScreen>

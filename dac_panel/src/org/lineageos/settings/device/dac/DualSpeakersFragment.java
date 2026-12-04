@@ -6,19 +6,21 @@ import android.widget.CompoundButton;
 
 import androidx.preference.PreferenceFragment;
 
-import com.android.settingslib.widget.ButtonPreference;
 import com.android.settingslib.widget.MainSwitchPreference;
 import com.android.settingslib.widget.TopIntroPreference;
 
 import org.lineageos.settings.device.dac.ui.DecibelSeekBarPreference;
+import org.lineageos.settings.device.dac.ui.TwoButtonPreference;
 import org.lineageos.settings.device.dac.utils.DualSpeakers;
+import org.lineageos.settings.device.dac.utils.TestSound;
 
 public class DualSpeakersFragment extends PreferenceFragment
         implements CompoundButton.OnCheckedChangeListener {
     private MainSwitchPreference mainSwitch;
     private TopIntroPreference intro;
     private DecibelSeekBarPreference offset;
-    private ButtonPreference reset;
+    private TwoButtonPreference buttons;
+    private final TestSound testSound = new TestSound();
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -26,7 +28,7 @@ public class DualSpeakersFragment extends PreferenceFragment
         mainSwitch = findPreference("dual_speakers_switch");
         intro = findPreference("dual_speakers_intro");
         offset = findPreference("dual_speakers_offset");
-        reset = findPreference("dual_speakers_reset");
+        buttons = findPreference("dual_speakers_buttons");
 
         mainSwitch.addOnSwitchChangeListener(this);
         offset.setHalfSteps(true); // value is in 0.5 dB units
@@ -37,10 +39,17 @@ public class DualSpeakersFragment extends PreferenceFragment
             updateIntro();
             return true;
         });
-        reset.setOnClickListener(v -> {
+        buttons.setStartButton(getString(R.string.dual_speakers_reset), v -> {
             DualSpeakers.setOffset(getContext(), DualSpeakers.DEFAULT_OFFSET);
             refresh();
         });
+        buttons.setEndButton(getString(R.string.dual_speakers_test_sound), v -> testSound.play());
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        testSound.stop();
     }
 
     @Override
@@ -63,7 +72,7 @@ public class DualSpeakersFragment extends PreferenceFragment
         mainSwitch.setChecked(on);
         offset.setValue(Math.round(DualSpeakers.getOffset() * 2));
         offset.setEnabled(on);
-        reset.setEnabled(on);
+        buttons.setEnabled(on);
         updateIntro();
     }
 

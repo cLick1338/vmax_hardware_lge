@@ -12,7 +12,8 @@ import java.util.Locale;
 public final class DualSpeakers {
     public static final String PROP_ENABLED = "persist.sys.vmax.dual_spk";
     public static final String PROP_OFFSET = "persist.sys.vmax.dual_spk_offset";
-    public static final float DEFAULT_OFFSET = -35.5f;
+    public static final float BALANCE_DB = 35.5f; //earpiece sensitivity gap, as in AudioPolicy
+    public static final float DEFAULT_OFFSET = -BALANCE_DB;
     public static final float MIN_OFFSET = -48f;
     public static final float MAX_OFFSET = -20f;
 
@@ -46,15 +47,14 @@ public final class DualSpeakers {
                 "vmax_dual_spk=%d;vmax_dual_spk_offset=%.1f", isEnabled() ? 1 : 0, getOffset()));
     }
 
-    // Highest media volume step at which the bottom speaker is still at or below the offset (stereo range)
+    // Highest media volume step at which the earpiece can still match the bottom speaker (stereo range)
     public static int lastStereoStep(Context context) {
         AudioManager am = context.getSystemService(AudioManager.class);
-        float offset = getOffset();
         int step = 0;
         for (int i = am.getStreamMinVolume(AudioManager.STREAM_MUSIC);
                 i <= am.getStreamMaxVolume(AudioManager.STREAM_MUSIC); i++) {
             if (am.getStreamVolumeDb(AudioManager.STREAM_MUSIC, i,
-                    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) <= offset)
+                    AudioDeviceInfo.TYPE_BUILTIN_SPEAKER) <= -BALANCE_DB)
                 step = i;
         }
         return step;
