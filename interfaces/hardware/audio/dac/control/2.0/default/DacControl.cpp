@@ -22,6 +22,7 @@
 #include <cutils/properties.h>
 
 #include <fstream>
+#include <algorithm>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -166,8 +167,11 @@ DacControl::DacControl() {
         mSupportedFeatures.push_back(Feature::CustomFilter);
         setCustomFilterShape(getCustomFilterShape());
         setCustomFilterSymmetry(getCustomFilterSymmetry());
+        int32_t coeffs[14];  // read all first: the all-zero default check must see the old set
         for(int i=0; i < 14; i++)
-            setCustomFilterCoeff(i, getCustomFilterCoeff(i));
+            coeffs[i] = getCustomFilterCoeff(i);
+        for(int i=0; i < 14; i++)
+            setCustomFilterCoeff(i, coeffs[i]);
     }
 }
 
@@ -503,8 +507,23 @@ Return<int32_t> DacControl::getCustomFilterSymmetry(void) {
     return property_get_int32(PROPERTY_CUSTOM_FILTER_SYMMETRY, 0);
 }
 
+// LG's stock stage 2 for the custom slot (sine symmetry); an all-zero set is silent, so it counts as unset
+static const int32_t kDefaultCustomFilterCoeffs[14] = {
+    0, 0, 0, 0, 0, 0, 99386, 355200, 880080, 1746102, 2801046, 3902774, 4736866, 5017414
+};
+
+// The DAC's coefficients are 24-bit signed
+static int32_t clampCustomFilterCoeff(int64_t value) {
+    return static_cast<int32_t>(std::clamp<int64_t>(value, -8388608, 8388607));
+}
+
 Return<int32_t> DacControl::getCustomFilterCoeff(int32_t coeffIndex) {
-    return property_get_int32(PROPERTY_CUSTOM_FILTER_COEFFS.at(coeffIndex).c_str(), 0);
+    bool allZero = true;
+    for (const auto& prop : PROPERTY_CUSTOM_FILTER_COEFFS)
+        allZero &= property_get_int32(prop.c_str(), 0) == 0;
+    if (allZero)
+        return kDefaultCustomFilterCoeffs[coeffIndex];
+    return clampCustomFilterCoeff(property_get_int32(PROPERTY_CUSTOM_FILTER_COEFFS.at(coeffIndex).c_str(), 0));
 }
 
 std::string DacControl::parseUpdatedCustomFilterData() {
@@ -567,7 +586,8 @@ Return<bool> DacControl::setCustomFilterCoeff(int coeffIndex, int value) {
         return false;
     }
 
-    int rc = property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(coeffIndex).c_str(), std::to_string(value).c_str());
+    int rc = property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(coeffIndex).c_str(),
+                          std::to_string(clampCustomFilterCoeff(value)).c_str());
     if (rc) {
         LOG(ERROR) << "DacControl::setCustomFilterCoeff: failed to set property " << PROPERTY_CUSTOM_FILTER_COEFFS.at(coeffIndex) << " with error " << rc;
         return false;
@@ -584,8 +604,10 @@ Return<bool> DacControl::resetCustomFilterCoeffs() {
         return false;
     }
 
+    property_set(PROPERTY_CUSTOM_FILTER_SYMMETRY, "0");  // the stock set is sine-symmetric
     for (int i = 0; i < 14; i++) {
-        rc = property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(i).c_str(), "0");
+        rc = property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(i).c_str(),
+                          std::to_string(kDefaultCustomFilterCoeffs[i]).c_str());
         if(rc) {
             LOG(ERROR) << "DacControl::resetCustomFilterCoeff: failed to set property " << PROPERTY_CUSTOM_FILTER_COEFFS.at(i) << " with error " << rc;
             return false;
