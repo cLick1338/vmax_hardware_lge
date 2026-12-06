@@ -73,6 +73,12 @@
                 android:value="content://org.lineageos.settings.device.dac.switches" />
         </activity>
 
+        <!-- Vmax: custom filter editor, opened from the Quad DAC panel -->
+        <activity
+            android:name=".CustomFilterActivity"
+            android:label="@string/customizable_filter_settings"
+            android:exported="false" />
+
         <provider
             android:name=".SettingsSwitchProvider"
             android:authorities="org.lineageos.settings.device.dac.switches"

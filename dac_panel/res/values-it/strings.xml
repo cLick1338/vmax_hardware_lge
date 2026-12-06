@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Dettagliato</string>
     <string name="sound_preset_live">Dal vivo</string>
     <string name="sound_preset_bass">Bassi</string>
-    <string name="digital_filter">Filtro digitale</string>
     <string name="digital_filter_3">Filtro personalizzabile</string>
     <string name="customizable_filter_settings">Impostazioni filtro personalizzabile</string>
-    <string name="cf_shape">Risposta del filtro personalizzata</string>
-    <string name="cf_shape_0">Alta attenuazione</string>
-    <string name="cf_shape_1">Bassa attenuazione</string>
-    <string name="cf_shape_2">Fase minima, alta attenuazione</string>
-    <string name="cf_shape_3">Fase minima, bassa attenuazione</string>
-    <string name="cf_shape_4">Apodizzante ad alta attenuazione</string>
-    <string name="cf_shape_5">Ibrido, alta attenuazione</string>
-    <string name="cf_shape_6">Filtro rettangolare ideale</string>
     <string name="cf_symmetry">Simmetria filtro personalizzabile</string>
     <string name="cf_symmetry_0">Simmetria seno</string>
     <string name="cf_symmetry_1">Simmetria coseno</string>

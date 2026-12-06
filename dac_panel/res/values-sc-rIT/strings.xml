@@ -5,17 +5,8 @@
     <string name="sound_preset_detailed">Detalliadu</string>
     <string name="sound_preset_live">In direta</string>
     <string name="sound_preset_bass">Bàscios</string>
-    <string name="digital_filter">Filtru digitale</string>
     <string name="digital_filter_3">Filtru personalizàbile</string>
     <string name="customizable_filter_settings">Cunfiguratzione de su filtru personalizàbile</string>
-    <string name="cf_shape">Forma de su filtru personalizadu</string>
-    <string name="cf_shape_0">Iscurrimentu lestru</string>
-    <string name="cf_shape_1">Iscurrimentu lentu</string>
-    <string name="cf_shape_2">Fase mìnima de s\'iscurrimentu lestru</string>
-    <string name="cf_shape_3">Fase mìnima de s\'iscurrimentu lentu</string>
-    <string name="cf_shape_4">Apodizatzione de s\'iscurrimentu lestru</string>
-    <string name="cf_shape_5">Iscurrimentu lestru ìbridu</string>
-    <string name="cf_shape_6">Filtru retangulare ideale</string>
     <string name="cf_symmetry">Simmetria de su filtru personalizadu</string>
     <string name="cf_symmetry_0">Simmetria sinus</string>
     <string name="cf_symmetry_1">Simmetria cosinus</string>

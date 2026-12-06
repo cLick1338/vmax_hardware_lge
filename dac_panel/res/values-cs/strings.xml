@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detailní</string>
     <string name="sound_preset_live">Živý</string>
     <string name="sound_preset_bass">Basy</string>
-    <string name="digital_filter">Digitální filtr</string>
     <string name="digital_filter_3">Vlastní filtr</string>
     <string name="customizable_filter_settings">Nastavení vlastního filtru</string>
-    <string name="cf_shape">Tvar vlastního filtru</string>
-    <string name="cf_shape_0">Rychlé překlopení</string>
-    <string name="cf_shape_1">Pomalé překlopení</string>
-    <string name="cf_shape_2">Minimální fáze s rychlým překlopením</string>
-    <string name="cf_shape_3">Minimální fáze s pomalým překlopením</string>
-    <string name="cf_shape_4">Apodizační rychlé překlopení</string>
-    <string name="cf_shape_5">Hybridní rychlé překlopení</string>
-    <string name="cf_shape_6">Cihlová zeď</string>
     <string name="cf_symmetry">Symetrie vlastního filtru</string>
     <string name="cf_symmetry_0">Sinusová symetrie</string>
     <string name="cf_symmetry_1">Kosinusová symetrie</string>

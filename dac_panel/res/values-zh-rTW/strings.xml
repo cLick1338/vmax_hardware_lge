@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">細節</string>
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
-    <string name="digital_filter">數位濾波器</string>
     <string name="digital_filter_3">可自訂篩選</string>
     <string name="customizable_filter_settings">可自訂篩選設定</string>
-    <string name="cf_shape">自定義篩選形狀</string>
-    <string name="cf_shape_0">快速衰減</string>
-    <string name="cf_shape_1">慢速衰減</string>
-    <string name="cf_shape_2">最小相位快速衰減</string>
-    <string name="cf_shape_3">最小相位慢速衰減</string>
-    <string name="cf_shape_4">帶有快速衰減的抗混疊</string>
-    <string name="cf_shape_5">混合快速衰減</string>
-    <string name="cf_shape_6">磚牆</string>
     <string name="cf_symmetry">自定義篩選對稱性</string>
     <string name="cf_symmetry_0">正弦對稱</string>
     <string name="cf_symmetry_1">餘弦對稱</string>

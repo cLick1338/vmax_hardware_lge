@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detalhado</string>
     <string name="sound_preset_live">Ao vivo</string>
     <string name="sound_preset_bass">Graves</string>
-    <string name="digital_filter">Filtro digital</string>
     <string name="digital_filter_3">Filtro personalizável</string>
     <string name="customizable_filter_settings">Definições do filtro personalizável</string>
-    <string name="cf_shape">Formato do filtro personalizável</string>
-    <string name="cf_shape_0">Declíneo rápido</string>
-    <string name="cf_shape_1">Declíneo lento</string>
-    <string name="cf_shape_2">Declínio rápido de fase linear mínimo</string>
-    <string name="cf_shape_3">Declínio lento de fase linear mínimo</string>
-    <string name="cf_shape_4">Apodização rápida de declínio</string>
-    <string name="cf_shape_5">Declínio rápido híbrido</string>
-    <string name="cf_shape_6">Parede de tijolos</string>
     <string name="cf_symmetry">Simetria do filtro personalizado</string>
     <string name="cf_symmetry_0">Simetria do Seno</string>
     <string name="cf_symmetry_1">Simetria do Cosseno</string>

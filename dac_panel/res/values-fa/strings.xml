@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">با جزئیات</string>
     <string name="sound_preset_live">زنده</string>
     <string name="sound_preset_bass">بم</string>
-    <string name="digital_filter">فیلتر دیجیتال</string>
     <string name="digital_filter_3">فیلتر قابل تنظیم</string>
     <string name="customizable_filter_settings">تنظیمات فیلتر قابل تنظیم</string>
-    <string name="cf_shape">شکل فیلتر سفارشی</string>
-    <string name="cf_shape_0">رول کردن سریع</string>
-    <string name="cf_shape_1">رول کردن کند</string>
-    <string name="cf_shape_2">فاز حداقل رول کردن سریع</string>
-    <string name="cf_shape_3">فاز حداقل رول کردن کند</string>
-    <string name="cf_shape_4">رول کردن سریع آپادیز کردن</string>
-    <string name="cf_shape_5">رول کردن سریع هیبریدی</string>
-    <string name="cf_shape_6">دیوار آجری</string>
     <string name="cf_symmetry">تقارن فیلتر سفارشی</string>
     <string name="cf_symmetry_0">تقارن سینوسی</string>
     <string name="cf_symmetry_1">تقارن کسینوس</string>

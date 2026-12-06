@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Ayrıntılı</string>
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bass</string>
-    <string name="digital_filter">Rəqəmsal filtr</string>
     <string name="digital_filter_3">Özəlləşdirilə bilən filtr</string>
     <string name="customizable_filter_settings">Özəlləşdirilə bilən filtr ayarları</string>
-    <string name="cf_shape">Özəl filtr forması</string>
-    <string name="cf_shape_0">Sürətli roll-off</string>
-    <string name="cf_shape_1">Yavaş roll-off</string>
-    <string name="cf_shape_2">Minimum faza sürətli roll-off</string>
-    <string name="cf_shape_3">Minimum faza yavaş roll-off</string>
-    <string name="cf_shape_4">Apodizasiya sürətli roll-off 2</string>
-    <string name="cf_shape_5">Hibrid sürətli roll-off</string>
-    <string name="cf_shape_6">Brick wall</string>
     <string name="cf_symmetry">Özəl filtr simmetriyası</string>
     <string name="cf_symmetry_0">Sinus simmetriyası</string>
     <string name="cf_symmetry_1">Kosinus simmetriyası</string>

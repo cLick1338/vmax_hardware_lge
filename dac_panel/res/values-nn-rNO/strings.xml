@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detaljert</string>
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
-    <string name="digital_filter">Digitalt filter</string>
     <string name="digital_filter_3">Filter som kan tilpassast</string>
     <string name="customizable_filter_settings">Innstillingar for filteret</string>
-    <string name="cf_shape">Eiga filterform</string>
-    <string name="cf_shape_0">Bratt avrulling</string>
-    <string name="cf_shape_1">Slak avrulling</string>
-    <string name="cf_shape_2">Bratt avrulling med minimal fase</string>
-    <string name="cf_shape_3">Slak avrulling med minimal fase</string>
-    <string name="cf_shape_4">Apodiserande bratt avrulling</string>
-    <string name="cf_shape_5">Hybrid bratt avrulling</string>
-    <string name="cf_shape_6">Brattvegg</string>
     <string name="cf_symmetry">Eigen filtersymmetri</string>
     <string name="cf_symmetry_0">Sinussymmetri</string>
     <string name="cf_symmetry_1">Kosinussymmetri</string>

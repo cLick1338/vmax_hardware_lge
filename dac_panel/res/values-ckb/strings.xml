@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">بەتەواوی وردەکارییەوە</string>
     <string name="sound_preset_live">ڕاستەوخۆ</string>
     <string name="sound_preset_bass">بەرزکردنەوەی باس (Bass)</string>
-    <string name="digital_filter">پاڵێوەری دیجیتاڵی</string>
     <string name="digital_filter_3">پاڵێوەری دەستکاری کراو</string>
     <string name="customizable_filter_settings">ڕێکخستنەکانی پاڵێوەری دەستکاری کراو</string>
-    <string name="cf_shape">شێوەی پاڵێوەری دەستکاری کراو</string>
-    <string name="cf_shape_0">دابەزینی خێرا (Fast roll-off)</string>
-    <string name="cf_shape_1">دابەزینی خاو (Slow roll-off)</string>
-    <string name="cf_shape_2">کەمترین فەیز و دابەزینی خێرا</string>
-    <string name="cf_shape_3">کەمترین فەیز و دابەزینی خاو</string>
-    <string name="cf_shape_4">دابەزینی خێرای بێ گرژبوون (Apodizing)</string>
-    <string name="cf_shape_5">دابەزینی خێرای تێکەڵ (Hybrid)</string>
-    <string name="cf_shape_6">کۆسپ (Brick wall)</string>
     <string name="cf_symmetry">هاوتایی پاڵێوەری دەستکاری کراو</string>
     <string name="cf_symmetry_0">هاوتایی ساین (Sine)</string>
     <string name="cf_symmetry_1">هاوتایی کۆساین (Cosine)</string>

@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detaliat</string>
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
-    <string name="digital_filter">Filtru digital</string>
     <string name="digital_filter_3">Filtru Personalizabil</string>
     <string name="customizable_filter_settings">Setări Filtru Personalizabil</string>
-    <string name="cf_shape">Formă Filtru Personalizabil</string>
-    <string name="cf_shape_0">Roll-off rapid</string>
-    <string name="cf_shape_1">Roll-off încet</string>
-    <string name="cf_shape_2">Roll-off rapid fază minimă</string>
-    <string name="cf_shape_3">Roll-off încet fază minimă</string>
-    <string name="cf_shape_4">Apodizing fast roll-off</string>
-    <string name="cf_shape_5">Roll-off rapid hibrid</string>
-    <string name="cf_shape_6">Perete de cărămidă</string>
     <string name="cf_symmetry">Simetrie Filtru Personalizabil</string>
     <string name="cf_symmetry_0">Simetrie Sinus</string>
     <string name="cf_symmetry_1">Simetrie Cosinus</string>

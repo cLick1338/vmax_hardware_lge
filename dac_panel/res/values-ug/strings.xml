@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">تەپسىلاتى</string>
     <string name="sound_preset_live">بىۋاستە</string>
     <string name="sound_preset_bass">تۆۋەن ئاۋاز</string>
-    <string name="digital_filter">رەقەملىك سۈزگۈچ</string>
     <string name="digital_filter_3">ئىختىيارىي سۈزگۈچ</string>
     <string name="customizable_filter_settings">ئىختىيارىي سۈزگۈچ تەڭشىكى</string>
-    <string name="cf_shape">ئىختىيارى سۈزگۈچ شەكلى</string>
-    <string name="cf_shape_0">تېز دومىلىتىش</string>
-    <string name="cf_shape_1">ئاستا دومىلىتىش</string>
-    <string name="cf_shape_2">ئەڭ ئاز نىسپىي تېز دومىلىتىش</string>
-    <string name="cf_shape_3">ئەڭ ئاز نىسپىي ئاستا دومىلىتىش</string>
-    <string name="cf_shape_4">سۈرئەت ئۆزگەرتىپ تېز دومىلىتىش</string>
-    <string name="cf_shape_5">ئارىلاش تېز دومىلىتىش</string>
-    <string name="cf_shape_6">خىش تام</string>
     <string name="cf_symmetry">ئىختىيارى سۈزگۈچ سىممېتىرىكلىكى</string>
     <string name="cf_symmetry_0">سىنوس سىممېتىرىكلىكى</string>
     <string name="cf_symmetry_1">كوسىنوس سىممېتىرىكلىكى</string>

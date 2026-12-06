@@ -13,8 +13,6 @@ import android.widget.TextView;
 
 import org.lineageos.settings.device.dac.R;
 import org.lineageos.settings.device.dac.utils.Constants;
-import org.lineageos.settings.device.dac.utils.QuadDAC;
-import org.lineageos.settings.device.dac.QuadDACPanelFragment;
 
 public class ButtonPreference extends Preference {
 
@@ -57,12 +55,7 @@ public class ButtonPreference extends Preference {
 
     private void resetCoefficients()
     {
-        try {
-            QuadDAC.resetCustomFilterCoeffs();
-        } catch (Exception e) {}
-        for(int i = 0; i < 14; i++) {
-            QuadDACPanelFragment.setCoeffSummary(i, 0);
-        }
+        callChangeListener(null); // the hosting fragment resets and reloads
     }
 }
 

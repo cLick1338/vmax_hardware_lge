@@ -13,17 +13,8 @@
     <string name="sound_preset_detailed">Ítarlegt</string>
     <string name="sound_preset_live">Lifandi</string>
     <string name="sound_preset_bass">Bassi</string>
-    <string name="digital_filter">Stafræn sía</string>
     <string name="digital_filter_3">Sérsníðanleg sía</string>
     <string name="customizable_filter_settings">Stillingar sérsníðanlegrar síu</string>
-    <string name="cf_shape">Lögun sérsniðinnar síu</string>
-    <string name="cf_shape_0">Hröð afrúnnun</string>
-    <string name="cf_shape_1">Hæg afrúnnun</string>
-    <string name="cf_shape_2">Hröð afrúnnun lágmarksfasa</string>
-    <string name="cf_shape_3">Hæg afrúnnun lágmarksfasa</string>
-    <string name="cf_shape_4">Afmörkuð (apodizing) hröð afrúnnun</string>
-    <string name="cf_shape_5">Blönduð hröð afrúnnun</string>
-    <string name="cf_shape_6">Múrsteinsveggur</string>
     <string name="cf_symmetry">Samhverfa sérsniðinnar síu</string>
     <string name="cf_symmetry_0">Sínus-samhverfa</string>
     <string name="cf_symmetry_1">Kósínus-samhverfa</string>

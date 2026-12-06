@@ -54,16 +54,6 @@
         <item>2</item>
     </string-array>
 
-    <string-array name="custom_filter_shapes" translatable="false">
-        <item>@string/cf_shape_0</item>
-        <item>@string/cf_shape_1</item>
-        <item>@string/cf_shape_2</item>
-        <item>@string/cf_shape_3</item>
-        <item>@string/cf_shape_4</item>
-        <item>@string/cf_shape_5</item> <!-- This one is treated as "6" by es9218 -->
-        <item>@string/cf_shape_6</item> <!-- And this one becomes "7" due to that -->
-    </string-array>
-
     <string-array name="custom_filter_symmetries" translatable="false">
         <item>@string/cf_symmetry_0</item>
         <item>@string/cf_symmetry_1</item>

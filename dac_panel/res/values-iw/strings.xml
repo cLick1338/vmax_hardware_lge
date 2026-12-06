@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">מפורט</string>
     <string name="sound_preset_live">חי</string>
     <string name="sound_preset_bass">בס</string>
-    <string name="digital_filter">מסנן דיגיטלי</string>
     <string name="digital_filter_3">מסנן הניתן להתאמה אישית</string>
     <string name="customizable_filter_settings">הגדרות סינון הניתנות להתאמה אישית</string>
-    <string name="cf_shape">צורת סינון מותאמת אישית</string>
-    <string name="cf_shape_0">הנחתה מהירה</string>
-    <string name="cf_shape_1">הנחתה איטית</string>
-    <string name="cf_shape_2">הנחתה מהירה עם מופע מינימלי</string>
-    <string name="cf_shape_3">הנחתה איטית עם מופע מינימלי</string>
-    <string name="cf_shape_4">הנחתה Apodizing מהירה</string>
-    <string name="cf_shape_5">הנחתה היברידית מהירה</string>
-    <string name="cf_shape_6">חומת לבנים</string>
     <string name="cf_symmetry">סימטריית סינון מותאמת אישית</string>
     <string name="cf_symmetry_0">סימטריית סינוס</string>
     <string name="cf_symmetry_1">סימטריית קוסינוס</string>

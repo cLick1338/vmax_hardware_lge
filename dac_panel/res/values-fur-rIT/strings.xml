@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detaiât</string>
     <string name="sound_preset_live">Dal vîf</string>
     <string name="sound_preset_bass">Bas</string>
-    <string name="digital_filter">Filtri digjitâl</string>
     <string name="digital_filter_3">Filtri personalizabil</string>
     <string name="customizable_filter_settings">Impostazions filtri personalizabil</string>
-    <string name="cf_shape">Forme dal filtri personalizabil</string>
-    <string name="cf_shape_0">Alte atenuazion</string>
-    <string name="cf_shape_1">Basse atenuazion</string>
-    <string name="cf_shape_2">Fase minime, alte atenuazion</string>
-    <string name="cf_shape_3">Fase minime, basse atenuazion</string>
-    <string name="cf_shape_4">Taiât da pîts, alte atenuazion</string>
-    <string name="cf_shape_5">Ibrit, alte atenuazion</string>
-    <string name="cf_shape_6">Mûr di modons</string>
     <string name="cf_symmetry">Simetrie filtri personalizade</string>
     <string name="cf_symmetry_0">Simetrie sen</string>
     <string name="cf_symmetry_1">Simetrie cosen</string>

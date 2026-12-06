@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detajuar</string>
     <string name="sound_preset_live">Drejtpërdrejt</string>
     <string name="sound_preset_bass">Basi</string>
-    <string name="digital_filter">Filtër dixhital</string>
     <string name="digital_filter_3">Filtër i personalizueshëm</string>
     <string name="customizable_filter_settings">Cilësimet e personalizueshme të filtrit</string>
-    <string name="cf_shape">Forma e personalizuar e filtrit</string>
-    <string name="cf_shape_0">Rrotullim i shpejtë</string>
-    <string name="cf_shape_1">Rrotullim i ngadaltë</string>
-    <string name="cf_shape_2">Rrotullimi i shpejtë i fazës minimale</string>
-    <string name="cf_shape_3">Rrotullimi i ngadaltë i fazës minimale</string>
-    <string name="cf_shape_4">Rrotullimi i shpejtë i adhurimit</string>
-    <string name="cf_shape_5">Rrotullimi i shpejtë hibrid</string>
-    <string name="cf_shape_6">Mur me tulla</string>
     <string name="cf_symmetry">Simetria e personalizuar e filtrit</string>
     <string name="cf_symmetry_0">Simetria e sinusit</string>
     <string name="cf_symmetry_1">Simetria e kosinusit</string>

@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Chi tiết</string>
     <string name="sound_preset_live">Trực tiếp</string>
     <string name="sound_preset_bass">Âm trầm</string>
-    <string name="digital_filter">Bộ lọc kỹ thuật số</string>
     <string name="digital_filter_3">Bộ lọc có thể tùy chỉnh</string>
     <string name="customizable_filter_settings">Cài đặt bộ lọc có thể tùy chỉnh</string>
-    <string name="cf_shape">Tùy chỉnh Bộ lọc Sắc nét</string>
-    <string name="cf_shape_0">Suy giảm tần số nhanh</string>
-    <string name="cf_shape_1">Suy giảm tần số chậm</string>
-    <string name="cf_shape_2">Pha tối thiểu suy giảm tần số nhanh</string>
-    <string name="cf_shape_3">Pha tối thiểu suy giảm tần số chậm</string>
-    <string name="cf_shape_4">Cắt nhanh Apodization</string>
-    <string name="cf_shape_5">Suy giảm tần số nhanh Hybrid</string>
-    <string name="cf_shape_6">Bức tường gạch</string>
     <string name="cf_symmetry">Tùy chỉnh Bộ lọc Đối xứng</string>
     <string name="cf_symmetry_0">Đối xứng Sin</string>
     <string name="cf_symmetry_1">Đối xứng Cosin</string>

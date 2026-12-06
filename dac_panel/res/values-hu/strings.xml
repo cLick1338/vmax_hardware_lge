@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Részletes</string>
     <string name="sound_preset_live">Élő</string>
     <string name="sound_preset_bass">Basszus</string>
-    <string name="digital_filter">Digitális szűrő</string>
     <string name="digital_filter_3">Testreszabható szűrő</string>
     <string name="customizable_filter_settings">A szűrő beállításai</string>
-    <string name="cf_shape">Egyéni szűrőforma</string>
-    <string name="cf_shape_0">Hirtelen legördülés</string>
-    <string name="cf_shape_1">Lassú legördülés</string>
-    <string name="cf_shape_2">Minimális fázisú hirtelen meredekség</string>
-    <string name="cf_shape_3">Minimális fázisú visszafogott meredekség</string>
-    <string name="cf_shape_4">Apodizáló hirtelen meredekség</string>
-    <string name="cf_shape_5">Vegyes (hybrid) hirtelen meredekség</string>
-    <string name="cf_shape_6">Téglafal</string>
     <string name="cf_symmetry">Egyéni szűrőszimmetria</string>
     <string name="cf_symmetry_0">Szinuszos</string>
     <string name="cf_symmetry_1">Koszinuszos</string>

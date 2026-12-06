@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detallado</string>
     <string name="sound_preset_live">En vivo</string>
     <string name="sound_preset_bass">Grave</string>
-    <string name="digital_filter">Filtro digital</string>
     <string name="digital_filter_3">Filtro personalizable</string>
     <string name="customizable_filter_settings">Ajustes de filtros personalizables</string>
-    <string name="cf_shape">Forma de filtro personalizada</string>
-    <string name="cf_shape_0">Reducción rápida</string>
-    <string name="cf_shape_1">Reducción lenta</string>
-    <string name="cf_shape_2"> Fase mínima de reducción rápida</string>
-    <string name="cf_shape_3">Fase mínima de reducción lenta</string>
-    <string name="cf_shape_4">Apodización de reducción rápida</string>
-    <string name="cf_shape_5">Reducción rápida híbrida</string>
-    <string name="cf_shape_6">Pared de ladrillo</string>
     <string name="cf_symmetry">Simetría, filtro personalizado</string>
     <string name="cf_symmetry_0">Simetría senoidal</string>
     <string name="cf_symmetry_1">Simetría cosenoidal</string>

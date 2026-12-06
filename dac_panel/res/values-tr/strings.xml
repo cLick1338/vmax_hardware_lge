@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detaylı</string>
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bas</string>
-    <string name="digital_filter">Dijital filtre</string>
     <string name="digital_filter_3">Kişiselleştirilebilen Süzgeç</string>
     <string name="customizable_filter_settings">Kişiselleştirilebilen Süzgeç Ayarları</string>
-    <string name="cf_shape">Kişiselleştirilmiş Süzgeç Şekli</string>
-    <string name="cf_shape_0">Hızlı roll-off</string>
-    <string name="cf_shape_1">Yavaş roll-off</string>
-    <string name="cf_shape_2">Minimum faz hızlı roll-off</string>
-    <string name="cf_shape_3">Minimum faz yavaş roll-off</string>
-    <string name="cf_shape_4">Apodize hızlı roll-off</string>
-    <string name="cf_shape_5">Hibrit hızlı roll-off</string>
-    <string name="cf_shape_6">Tuğla duvar</string>
     <string name="cf_symmetry">Özel Filtre Simetrisi</string>
     <string name="cf_symmetry_0">Sinüs Simetrisi</string>
     <string name="cf_symmetry_1">Kosinüs Simetrisi</string>

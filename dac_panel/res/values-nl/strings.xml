@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Gedetailleerd</string>
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bas</string>
-    <string name="digital_filter">Digitaai filter</string>
     <string name="digital_filter_3">Aanpasbaar filter</string>
     <string name="customizable_filter_settings">Aanpasbare filterinstellingen </string>
-    <string name="cf_shape">Aangepaste filtervorm </string>
-    <string name="cf_shape_0">Snelle roll-off</string>
-    <string name="cf_shape_1">Langzame roll-off</string>
-    <string name="cf_shape_2">Minimale fase snelle roll-off</string>
-    <string name="cf_shape_3">Minimale fase langzame roll-off</string>
-    <string name="cf_shape_4">Apodiserende snelle roll-off </string>
-    <string name="cf_shape_5">Hybride snelle roll-off</string>
-    <string name="cf_shape_6">Stenen Muur</string>
     <string name="cf_symmetry">Aangepaste filter symmetrie</string>
     <string name="cf_symmetry_0">Sinus symmetrie</string>
     <string name="cf_symmetry_1">Cosinus symmetrie</string>

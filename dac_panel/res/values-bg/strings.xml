@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Подробности</string>
     <string name="sound_preset_live">На живо</string>
     <string name="sound_preset_bass">Бас</string>
-    <string name="digital_filter">Цифров филтър</string>
     <string name="digital_filter_3">Персонализиран филтър</string>
     <string name="customizable_filter_settings">Настройки на персонализирания филтър</string>
-    <string name="cf_shape">Персонализиране формата на филтъра</string>
-    <string name="cf_shape_0">Бързо разгъване</string>
-    <string name="cf_shape_1">Бавно разгъване</string>
-    <string name="cf_shape_2">Бързо разгъване с минимална фаза</string>
-    <string name="cf_shape_3">Бавно разгъване с минимална фаза</string>
-    <string name="cf_shape_4">Аподизиращо бързо разгъване</string>
-    <string name="cf_shape_5">Хибридно бързо разгъване</string>
-    <string name="cf_shape_6">Тухлена стена</string>
     <string name="cf_symmetry">Симетрия на персоналния филтър</string>
     <string name="cf_symmetry_0">Синусова симетрия</string>
     <string name="cf_symmetry_1">Косинусова симетрия</string>

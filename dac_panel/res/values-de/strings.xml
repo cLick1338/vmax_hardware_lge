@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">Detailliert</string>
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
-    <string name="digital_filter">Digitaler Filter</string>
     <string name="digital_filter_3">Benutzerdefinierter Filter</string>
     <string name="customizable_filter_settings">Benutzerdefinierter Filter Einstellungen</string>
-    <string name="cf_shape">Benutzerdefinierte Filterform</string>
-    <string name="cf_shape_0">Fast Roll-Off</string>
-    <string name="cf_shape_1">Slow Roll-Off</string>
-    <string name="cf_shape_2">Minimum Phase Fast Roll-Off</string>
-    <string name="cf_shape_3">Minimum Phase Slow Roll-Off</string>
-    <string name="cf_shape_4">Apodizing Fast Roll-Off</string>
-    <string name="cf_shape_5">Hybrid Fast Roll-Off</string>
-    <string name="cf_shape_6">Brick wall</string>
     <string name="cf_symmetry">Benutzerdefinierte Filtersymmetrie</string>
     <string name="cf_symmetry_0">Sinussymmetrie</string>
     <string name="cf_symmetry_1">Kosinussymmetrie</string>

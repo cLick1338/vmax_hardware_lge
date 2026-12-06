@@ -34,7 +34,9 @@ public class Constants {
     public static final long STATUS_STANDBY_DELAY_MS = 3500;
     public static final long STATUS_POLL_MS = 1000;
 
-    public static final String   CUSTOM_FILTER_SHAPE_KEY = "custom_filter_shape";
+    public static final String   CUSTOM_FILTER_KEY = "custom_filter_settings";
+    public static final int      CUSTOM_FILTER = 3; // DacControl filter index of the programmable slot
+    public static final String   CUSTOM_FILTER_COEFFS_KEY = "custom_filter_coeffs";
     public static final String   CUSTOM_FILTER_SYMMETRY_KEY = "custom_filter_symmetry";
     public static final String[] CUSTOM_FILTER_COEFF_KEYS = {
         "custom_filter_coeff0", "custom_filter_coeff1", "custom_filter_coeff2", "custom_filter_coeff3",

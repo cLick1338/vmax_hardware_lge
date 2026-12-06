@@ -14,17 +14,8 @@
     <string name="sound_preset_detailed">精細</string>
     <string name="sound_preset_live">ライブ</string>
     <string name="sound_preset_bass">バス</string>
-    <string name="digital_filter">デジタルフィルター</string>
     <string name="digital_filter_3">カスタムフィルタ</string>
     <string name="customizable_filter_settings">カスタムフィルタの設定</string>
-    <string name="cf_shape">カスタムフィルタ形状</string>
-    <string name="cf_shape_0">Fast roll-off</string>
-    <string name="cf_shape_1">Slow roll-off</string>
-    <string name="cf_shape_2">Minimum phase fast roll-off</string>
-    <string name="cf_shape_3">Minimum phase slow roll-off</string>
-    <string name="cf_shape_4">Apodizing fast roll-off</string>
-    <string name="cf_shape_5">Hybrid fast roll-off</string>
-    <string name="cf_shape_6">ブリックウォール</string>
     <string name="cf_symmetry">カスタムフィルタの対称性</string>
     <string name="cf_symmetry_0">サインシンメトリー</string>
     <string name="cf_symmetry_1">コサインシンメトリー</string>
