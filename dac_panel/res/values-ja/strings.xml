@@ -15,12 +15,6 @@
     <string name="sound_preset_live">ライブ</string>
     <string name="sound_preset_bass">バス</string>
     <string name="digital_filter_3">カスタムフィルタ</string>
-    <string name="customizable_filter_settings">カスタムフィルタの設定</string>
-    <string name="cf_symmetry">カスタムフィルタの対称性</string>
-    <string name="cf_symmetry_0">サインシンメトリー</string>
-    <string name="cf_symmetry_1">コサインシンメトリー</string>
-    <string name="customizable_filter_coeffs">カスタムフィルタの係数</string>
-    <string name="customizable_filter_coeffs_summary">注意: すべての係数が 0 の場合、音声はミュートされます</string>
     <string name="hifi_mode">Hi-Fi モード</string>
     <string name="hifi_mode_normal">標準</string>
     <string name="hifi_mode_him">ハイインピーダンス</string>

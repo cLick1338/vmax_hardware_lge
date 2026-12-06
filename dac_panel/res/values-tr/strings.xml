@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bas</string>
     <string name="digital_filter_3">Kişiselleştirilebilen Süzgeç</string>
-    <string name="customizable_filter_settings">Kişiselleştirilebilen Süzgeç Ayarları</string>
-    <string name="cf_symmetry">Özel Filtre Simetrisi</string>
-    <string name="cf_symmetry_0">Sinüs Simetrisi</string>
-    <string name="cf_symmetry_1">Kosinüs Simetrisi</string>
-    <string name="customizable_filter_coeffs">Kişiselleştirilebilen Süzgeç Katsayıları</string>
-    <string name="customizable_filter_coeffs_summary">Not: Tüm katsayılar 0 olursa ses susturulur</string>
     <string name="hifi_mode">HiFi modu</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Yüksek Empedans</string>

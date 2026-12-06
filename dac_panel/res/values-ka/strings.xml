@@ -15,12 +15,6 @@
     <string name="sound_preset_live">ცოცხალი</string>
     <string name="sound_preset_bass">ბოხი</string>
     <string name="digital_filter_3">მორგებადი ფილტრი</string>
-    <string name="customizable_filter_settings">მორგებადი ფილტრის პარამეტრები</string>
-    <string name="cf_symmetry">მორგებული ფილტრის თანაზომიერება</string>
-    <string name="cf_symmetry_0">სიმეტრიული სინუსი</string>
-    <string name="cf_symmetry_1">სიმეტრიული კოსინუსი</string>
-    <string name="customizable_filter_coeffs">მორგებადი ფილტრის მაჩვენებლები</string>
-    <string name="customizable_filter_coeffs_summary">შენიშვნა: თუ ყველა მაჩვენებელი იქნება 0, ხმა დადუმდება.</string>
     <string name="hifi_mode">HiFi-რეჟიმი</string>
     <string name="hifi_mode_normal">ჩვეულებრივი</string>
     <string name="hifi_mode_him">მაღალი წინაღობით</string>

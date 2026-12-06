@@ -15,12 +15,6 @@
     <string name="sound_preset_live">En vivo</string>
     <string name="sound_preset_bass">Grave</string>
     <string name="digital_filter_3">Filtro personalizable</string>
-    <string name="customizable_filter_settings">Ajustes de filtros personalizables</string>
-    <string name="cf_symmetry">Simetría, filtro personalizado</string>
-    <string name="cf_symmetry_0">Simetría senoidal</string>
-    <string name="cf_symmetry_1">Simetría cosenoidal</string>
-    <string name="customizable_filter_coeffs">Coeficientes para el filtro personalizable</string>
-    <string name="customizable_filter_coeffs_summary">NOTA: si todos los coeficientes son 0 se silenciará el audio</string>
     <string name="hifi_mode">Modo Hi-Fi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Alta impedancia</string>

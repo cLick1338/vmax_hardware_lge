@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Drejtpërdrejt</string>
     <string name="sound_preset_bass">Basi</string>
     <string name="digital_filter_3">Filtër i personalizueshëm</string>
-    <string name="customizable_filter_settings">Cilësimet e personalizueshme të filtrit</string>
-    <string name="cf_symmetry">Simetria e personalizuar e filtrit</string>
-    <string name="cf_symmetry_0">Simetria e sinusit</string>
-    <string name="cf_symmetry_1">Simetria e kosinusit</string>
-    <string name="customizable_filter_coeffs">Koeficientët e personalizueshëm të filtrit</string>
-    <string name="customizable_filter_coeffs_summary">SHËNIM: Nëse të gjithë koeficientët janë 0, audio do të hiqet</string>
     <string name="hifi_mode">Modaliteti HiFi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Rezistencë e lartë</string>

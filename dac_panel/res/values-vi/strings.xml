@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Trực tiếp</string>
     <string name="sound_preset_bass">Âm trầm</string>
     <string name="digital_filter_3">Bộ lọc có thể tùy chỉnh</string>
-    <string name="customizable_filter_settings">Cài đặt bộ lọc có thể tùy chỉnh</string>
-    <string name="cf_symmetry">Tùy chỉnh Bộ lọc Đối xứng</string>
-    <string name="cf_symmetry_0">Đối xứng Sin</string>
-    <string name="cf_symmetry_1">Đối xứng Cosin</string>
-    <string name="customizable_filter_coeffs">Tùy chỉnh Bộ lọc Hệ số</string>
-    <string name="customizable_filter_coeffs_summary">LƯU Ý: Nếu tất cả các hệ số bằng 0, âm thanh sẽ bị tắt tiếng</string>
     <string name="hifi_mode">Chế độ HiFi</string>
     <string name="hifi_mode_normal">Bình thường</string>
     <string name="hifi_mode_him">Trở kháng Cao</string>

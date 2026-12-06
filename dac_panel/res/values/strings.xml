@@ -33,16 +33,6 @@
     <string name="digital_filter_min_apodizing">MP apodizing (LG Short)</string>
     <string name="digital_filter_hybrid">Hybrid</string>
 
-    <string name="customizable_filter_settings">Customizable Filter Settings</string>
-
-    <string name="cf_symmetry">Custom Filter Symmetry</string>
-
-    <string name="cf_symmetry_0">Sine Symmetry</string>
-    <string name="cf_symmetry_1">Cosine Symmetry</string>
-
-    <string name="customizable_filter_coeffs">Customizable Filter Coefficients</string>
-    <string name="customizable_filter_coeffs_summary">NOTE: If all coefficients are 0, audio will be muted</string>
-
     <string name="output_mode">Output mode</string>
 
     <string name="output_mode_auto">Auto</string>

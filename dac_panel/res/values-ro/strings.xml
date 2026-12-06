@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">Filtru Personalizabil</string>
-    <string name="customizable_filter_settings">Setări Filtru Personalizabil</string>
-    <string name="cf_symmetry">Simetrie Filtru Personalizabil</string>
-    <string name="cf_symmetry_0">Simetrie Sinus</string>
-    <string name="cf_symmetry_1">Simetrie Cosinus</string>
-    <string name="customizable_filter_coeffs">Coeficienți Filtru Personalizabil</string>
-    <string name="customizable_filter_coeffs_summary">NOTĂ: Dacă toți coeficienții sunt 0, sunetul va fi dezactivat</string>
     <string name="hifi_mode">Mod HiFi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Impedanță înaltă</string>

@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">Filter som kan tilpassast</string>
-    <string name="customizable_filter_settings">Innstillingar for filteret</string>
-    <string name="cf_symmetry">Eigen filtersymmetri</string>
-    <string name="cf_symmetry_0">Sinussymmetri</string>
-    <string name="cf_symmetry_1">Kosinussymmetri</string>
-    <string name="customizable_filter_coeffs">Filterkoeffisientar som kan tilpassast</string>
-    <string name="customizable_filter_coeffs_summary">MERK: Dersom alle koeffisientane er 0, vert lyden dempa</string>
     <string name="hifi_mode">HiFi-modus</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Høg impedans</string>

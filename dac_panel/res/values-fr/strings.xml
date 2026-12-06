@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Direct</string>
     <string name="sound_preset_bass">Basses</string>
     <string name="digital_filter_3">Filtre personnalisable</string>
-    <string name="customizable_filter_settings">Paramètres du filtre personnalisable</string>
-    <string name="cf_symmetry">Symétrie du filtre personnalisé</string>
-    <string name="cf_symmetry_0">Symétrie sinusoïdale</string>
-    <string name="cf_symmetry_1">Symétrie cosinusoïdale</string>
-    <string name="customizable_filter_coeffs">Coefficients du filtre personnalisable</string>
-    <string name="customizable_filter_coeffs_summary">NOTE : Si tous les coefficients sont à 0, l\'audio sera coupé</string>
     <string name="hifi_mode">Mode Hi-Fi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Haute impédance </string>

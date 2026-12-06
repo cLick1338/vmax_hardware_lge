@@ -14,10 +14,6 @@
     <string name="sound_preset_live">En direutu</string>
     <string name="sound_preset_bass">Graves</string>
     <string name="digital_filter_3">Filtru personalizable</string>
-    <string name="customizable_filter_settings">Configuración del filtru personalizable</string>
-    <string name="cf_symmetry_0">Simetría del senu</string>
-    <string name="cf_symmetry_1">Simetría del cosenu</string>
-    <string name="customizable_filter_coeffs_summary">NOTA: si tolos coeficientes son 0, l\'audiu desactívase</string>
     <string name="hifi_mode">Mou HiFi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Impedancia alta</string>

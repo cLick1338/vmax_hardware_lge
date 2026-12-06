@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Živý</string>
     <string name="sound_preset_bass">Basy</string>
     <string name="digital_filter_3">Vlastní filtr</string>
-    <string name="customizable_filter_settings">Nastavení vlastního filtru</string>
-    <string name="cf_symmetry">Symetrie vlastního filtru</string>
-    <string name="cf_symmetry_0">Sinusová symetrie</string>
-    <string name="cf_symmetry_1">Kosinusová symetrie</string>
-    <string name="customizable_filter_coeffs">Koeficienty vlastního filtru</string>
-    <string name="customizable_filter_coeffs_summary">POZNÁMKA: Pokud jsou všechny koeficienty 0, zvuk bude ztlumen</string>
     <string name="hifi_mode">Režim HiFi</string>
     <string name="hifi_mode_normal">Normální</string>
     <string name="hifi_mode_him">Vysoká impedance</string>

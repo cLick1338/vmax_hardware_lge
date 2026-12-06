@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Beo</string>
     <string name="sound_preset_bass">Dord</string>
     <string name="digital_filter_3">Scagaire Inoiriúnaithe</string>
-    <string name="customizable_filter_settings">Socruithe Scagaire Inoiriúnaithe</string>
-    <string name="cf_symmetry">Siméadracht Scagaire Saincheaptha</string>
-    <string name="cf_symmetry_0">Siméadracht Síné</string>
-    <string name="cf_symmetry_1">Siméadracht Chósain</string>
-    <string name="customizable_filter_coeffs">Comhéifeachtaí Scagaire Inoiriúnaithe</string>
-    <string name="customizable_filter_coeffs_summary">TABHAIR FAOI DEARA: Más é 0 na comhéifeachtaí go léir, balbhófar an fhuaim</string>
     <string name="hifi_mode">Modh HiFi</string>
     <string name="hifi_mode_normal">Gnáth</string>
     <string name="hifi_mode_him">Coisceas Ard</string>

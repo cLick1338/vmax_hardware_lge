@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Dal vîf</string>
     <string name="sound_preset_bass">Bas</string>
     <string name="digital_filter_3">Filtri personalizabil</string>
-    <string name="customizable_filter_settings">Impostazions filtri personalizabil</string>
-    <string name="cf_symmetry">Simetrie filtri personalizade</string>
-    <string name="cf_symmetry_0">Simetrie sen</string>
-    <string name="cf_symmetry_1">Simetrie cosen</string>
-    <string name="customizable_filter_coeffs">Coeficients filtri personalizabil</string>
-    <string name="customizable_filter_coeffs_summary">NOTE: se ducj i coeficients a son a 0, l\'audio al vignarà cidinât</string>
     <string name="hifi_mode">Modalitât HiFi</string>
     <string name="hifi_mode_normal">Normâl</string>
     <string name="hifi_mode_him">Alte impedence</string>

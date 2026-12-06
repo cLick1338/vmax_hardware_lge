@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">可自訂篩選</string>
-    <string name="customizable_filter_settings">可自訂篩選設定</string>
-    <string name="cf_symmetry">自定義篩選對稱性</string>
-    <string name="cf_symmetry_0">正弦對稱</string>
-    <string name="cf_symmetry_1">餘弦對稱</string>
-    <string name="customizable_filter_coeffs">可自訂篩選係數</string>
-    <string name="customizable_filter_coeffs_summary">注意：如果所有係數皆為 0，音訊將被靜音</string>
     <string name="hifi_mode">HiFi 模式</string>
     <string name="hifi_mode_normal">標準</string>
     <string name="hifi_mode_him">高阻抗</string>

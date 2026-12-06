@@ -15,12 +15,6 @@
     <string name="sound_preset_live">חי</string>
     <string name="sound_preset_bass">בס</string>
     <string name="digital_filter_3">מסנן הניתן להתאמה אישית</string>
-    <string name="customizable_filter_settings">הגדרות סינון הניתנות להתאמה אישית</string>
-    <string name="cf_symmetry">סימטריית סינון מותאמת אישית</string>
-    <string name="cf_symmetry_0">סימטריית סינוס</string>
-    <string name="cf_symmetry_1">סימטריית קוסינוס</string>
-    <string name="customizable_filter_coeffs">מקדם סינון בהתאמה אישית</string>
-    <string name="customizable_filter_coeffs_summary">הערה: אם כל המקדמים הם 0, האודיו יושתק</string>
     <string name="hifi_mode">מצב איכות גבוהה</string>
     <string name="hifi_mode_normal">רגיל</string>
     <string name="hifi_mode_him">התנגדות גבוהה</string>

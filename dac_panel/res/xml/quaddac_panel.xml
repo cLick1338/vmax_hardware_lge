@@ -67,12 +67,6 @@
             app:entryValues="@array/digital_filter_entry_values"
             app:isPreferenceVisible="false" />
 
-        <!-- Vmax: only shown while the custom filter is selected; opens CustomFilterActivity -->
-        <Preference
-            app:key="custom_filter_settings"
-            app:title="@string/customizable_filter_settings"
-            app:isPreferenceVisible="false" />
-
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -15,12 +15,6 @@
     <string name="sound_preset_live">زنده</string>
     <string name="sound_preset_bass">بم</string>
     <string name="digital_filter_3">فیلتر قابل تنظیم</string>
-    <string name="customizable_filter_settings">تنظیمات فیلتر قابل تنظیم</string>
-    <string name="cf_symmetry">تقارن فیلتر سفارشی</string>
-    <string name="cf_symmetry_0">تقارن سینوسی</string>
-    <string name="cf_symmetry_1">تقارن کسینوس</string>
-    <string name="customizable_filter_coeffs">ضرایب فیلتر قابل تنظیم</string>
-    <string name="customizable_filter_coeffs_summary">توجه: اگر همه ضرایب 0 باشند، صدا قطع خواهد شد</string>
     <string name="hifi_mode">حالت HiFi</string>
     <string name="hifi_mode_normal">عادی</string>
     <string name="hifi_mode_him">امپدانس زیاد</string>

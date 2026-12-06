@@ -15,12 +15,6 @@
     <string name="sound_preset_live">На живо</string>
     <string name="sound_preset_bass">Бас</string>
     <string name="digital_filter_3">Персонализиран филтър</string>
-    <string name="customizable_filter_settings">Настройки на персонализирания филтър</string>
-    <string name="cf_symmetry">Симетрия на персоналния филтър</string>
-    <string name="cf_symmetry_0">Синусова симетрия</string>
-    <string name="cf_symmetry_1">Косинусова симетрия</string>
-    <string name="customizable_filter_coeffs">Персонализирани коефициенти на филтъра</string>
-    <string name="customizable_filter_coeffs_summary">Забележка: Ако всички коефициенти са нула, звукът ще бъде изключен</string>
     <string name="hifi_mode">HiFi режим</string>
     <string name="hifi_mode_normal">Нормален</string>
     <string name="hifi_mode_him">Високо Съпротивление</string>

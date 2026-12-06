@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">Benutzerdefinierter Filter</string>
-    <string name="customizable_filter_settings">Benutzerdefinierter Filter Einstellungen</string>
-    <string name="cf_symmetry">Benutzerdefinierte Filtersymmetrie</string>
-    <string name="cf_symmetry_0">Sinussymmetrie</string>
-    <string name="cf_symmetry_1">Kosinussymmetrie</string>
-    <string name="customizable_filter_coeffs">Benutzerdefinierte Filterkoeffizienten</string>
-    <string name="customizable_filter_coeffs_summary">HINWEIS: Wenn alle Koeffizienten 0 sind, wird der Ton stummgeschaltet</string>
     <string name="hifi_mode">HiFi-Modus</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Hohe Impedanz</string>

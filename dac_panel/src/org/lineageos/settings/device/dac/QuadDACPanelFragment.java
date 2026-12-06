@@ -50,9 +50,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
     private SeekBarPreference avc_volume;
     private SeekBarPreference media_volume_steps;
 
-    /* Row opening the custom filter editor (CustomFilterActivity) */
-    private Preference custom_filter;
-
     private PreferenceCategory status_category;
     private StatusPreference status_details;
 
@@ -119,7 +116,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
                     int digital_filter = Integer.parseInt((String) newValue);  // entry values are DacControl indices
                     DacControlInterface.setDigitalFilter(digital_filter);
 
-                    updateCustomFilter(digital_filter);
                     if (digital_filter == Constants.CUSTOM_FILTER)
                         DacControlInterface.setCustomFilterShape(DacControlInterface.getCustomFilterShape()); // re-push slot 3
                     return true;
@@ -208,8 +204,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
         digital_filter_list = (ListPreference) findPreference(Constants.DIGITAL_FILTER_KEY);
         digital_filter_list.setOnPreferenceChangeListener(this);
 
-        custom_filter = findPreference(Constants.CUSTOM_FILTER_KEY);
-        custom_filter.setIntent(new Intent(getContext(), CustomFilterActivity.class));
 
         mode_list = (ListPreference) findPreference(Constants.HIFI_MODE_KEY);
         mode_list.setOnPreferenceChangeListener(this);
@@ -248,7 +242,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
             if (DacControlInterface.getSupportedFeatures().contains(Feature.DigitalFilter)) {
                 digital_filter_list.setVisible(true);
                 digital_filter_list.setValue(String.valueOf(DacControlInterface.getDigitalFilter()));
-                updateCustomFilter(DacControlInterface.getDigitalFilter());
             }
             if (DacControlInterface.getSupportedFeatures().contains(Feature.BalanceLeft)
                     && DacControlInterface.getSupportedFeatures().contains(Feature.BalanceRight)) {
@@ -306,7 +299,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
         balance_preference.setEnabled(true);
         if(supportedFeatures.contains(Feature.SoundPreset))
             sound_preset_list.setEnabled(true);
-        custom_filter.setEnabled(true);
     }
 
     private void disableExtraSettings()
@@ -316,13 +308,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
         avc_volume.setEnabled(false);
         balance_preference.setEnabled(false);
         sound_preset_list.setEnabled(false);
-        custom_filter.setEnabled(false);
-    }
-
-    // The custom filter row only exists while the custom filter is the selected one
-    private void updateCustomFilter(int filter) {
-        custom_filter.setVisible(filter == Constants.CUSTOM_FILTER
-                && DacControlInterface.getSupportedFeatures().contains(Feature.CustomFilter));
     }
 
     private class HeadsetPluggedFragmentReceiver extends BroadcastReceiver {

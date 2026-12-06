@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Na żywo</string>
     <string name="sound_preset_bass">Basy</string>
     <string name="digital_filter_3">Własny filtr</string>
-    <string name="customizable_filter_settings">Ustawienia własnego filtra</string>
-    <string name="cf_symmetry">Symetria własnego filtra</string>
-    <string name="cf_symmetry_0">Symetria sinusa</string>
-    <string name="cf_symmetry_1">Symetria cosinusa</string>
-    <string name="customizable_filter_coeffs">Konfigurowalne współczynniki filtra</string>
-    <string name="customizable_filter_coeffs_summary">UWAGA: Jeśli wszystkie współczynniki będą wynosić 0, dźwięk zostanie wyciszony</string>
     <string name="hifi_mode">Tryb HiFi</string>
     <string name="hifi_mode_normal">Normalny</string>
     <string name="hifi_mode_him">Wysoka impedancja</string>

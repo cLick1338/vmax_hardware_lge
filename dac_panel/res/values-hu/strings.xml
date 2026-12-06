@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Élő</string>
     <string name="sound_preset_bass">Basszus</string>
     <string name="digital_filter_3">Testreszabható szűrő</string>
-    <string name="customizable_filter_settings">A szűrő beállításai</string>
-    <string name="cf_symmetry">Egyéni szűrőszimmetria</string>
-    <string name="cf_symmetry_0">Szinuszos</string>
-    <string name="cf_symmetry_1">Koszinuszos</string>
-    <string name="customizable_filter_coeffs">Testreszabható szűrőegyütthatók</string>
-    <string name="customizable_filter_coeffs_summary">MEGJEGYZÉS: Ha minden együttható 0, a hang elnémul</string>
     <string name="hifi_mode">Hi-Fi-mód</string>
     <string name="hifi_mode_normal">Szokásos</string>
     <string name="hifi_mode_him">Nagy impedanciájú</string>

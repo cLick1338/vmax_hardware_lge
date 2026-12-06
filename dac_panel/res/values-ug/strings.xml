@@ -15,12 +15,6 @@
     <string name="sound_preset_live">بىۋاستە</string>
     <string name="sound_preset_bass">تۆۋەن ئاۋاز</string>
     <string name="digital_filter_3">ئىختىيارىي سۈزگۈچ</string>
-    <string name="customizable_filter_settings">ئىختىيارىي سۈزگۈچ تەڭشىكى</string>
-    <string name="cf_symmetry">ئىختىيارى سۈزگۈچ سىممېتىرىكلىكى</string>
-    <string name="cf_symmetry_0">سىنوس سىممېتىرىكلىكى</string>
-    <string name="cf_symmetry_1">كوسىنوس سىممېتىرىكلىكى</string>
-    <string name="customizable_filter_coeffs">ئىختىيارىي سۈزگۈچ نىسبىتى</string>
-    <string name="customizable_filter_coeffs_summary">دىققەت: ئەگەر بارلىق كوئېفېنسىنتنىڭ ھەممىسى 0 بولسا، ئاۋاز ئۈنسىزلىنىدۇ</string>
     <string name="hifi_mode">HiFi ھالىتى</string>
     <string name="hifi_mode_normal">ئادەتتىكى</string>
     <string name="hifi_mode_him">يۇقىرى قارشىلىق</string>

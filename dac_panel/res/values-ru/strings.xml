@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Живой</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">Настраиваемый фильтр</string>
-    <string name="customizable_filter_settings">Настраиваемые параметры фильтра</string>
-    <string name="cf_symmetry">Симметрия пользовательского фильтра</string>
-    <string name="cf_symmetry_0">Симметрия синуса</string>
-    <string name="cf_symmetry_1">Симмутрия косинуса</string>
-    <string name="customizable_filter_coeffs">Настраиваемые коэффициенты фильтра</string>
-    <string name="customizable_filter_coeffs_summary">ПРИМЕЧАНИЕ: Если все коэффициенты равны 0, звук будет отключен.</string>
     <string name="hifi_mode">Режим HiFi</string>
     <string name="hifi_mode_normal">Обычный</string>
     <string name="hifi_mode_him">Высокий импеданс</string>

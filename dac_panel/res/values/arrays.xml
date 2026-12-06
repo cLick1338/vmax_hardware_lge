@@ -53,13 +53,5 @@
         <item>1</item>
         <item>2</item>
     </string-array>
-
-    <string-array name="custom_filter_symmetries" translatable="false">
-        <item>@string/cf_symmetry_0</item>
-        <item>@string/cf_symmetry_1</item>
-    </string-array>
-
 </resources>
-
-
 

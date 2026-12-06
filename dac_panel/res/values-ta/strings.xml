@@ -15,12 +15,6 @@
     <string name="sound_preset_live">நேரடி</string>
     <string name="sound_preset_bass">தாழ்கேளொலி</string>
     <string name="digital_filter_3">தனிப்பயனாக்கத் தக்க வடிகட்டி</string>
-    <string name="customizable_filter_settings">தனிப்பயனாக்கத் தக்க வடிகட்டி அமைப்புகள்</string>
-    <string name="cf_symmetry">தனிப்பயன் வடிகட்டிச் சமச்சீர்மை</string>
-    <string name="cf_symmetry_0">நெடுக்கைச் சமச்சீர்மை</string>
-    <string name="cf_symmetry_1">கடக்கைச் சமச்சீர்மை</string>
-    <string name="customizable_filter_coeffs">தனிப்பயனாக்கத் தக்க வடிகட்டிக் குணகங்கள்</string>
-    <string name="customizable_filter_coeffs_summary">குறிப்பு: குணகங்கள் அனைத்தும் சுழியானால், ஒலியடக்கப்படும்</string>
     <string name="hifi_mode">உயர்திறன் பயன்முறை</string>
     <string name="hifi_mode_normal">இயல்புநிலை</string>
     <string name="hifi_mode_him">உயர் மறிப்பு</string>

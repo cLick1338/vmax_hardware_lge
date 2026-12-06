@@ -14,12 +14,6 @@
     <string name="sound_preset_live">Lifandi</string>
     <string name="sound_preset_bass">Bassi</string>
     <string name="digital_filter_3">Sérsníðanleg sía</string>
-    <string name="customizable_filter_settings">Stillingar sérsníðanlegrar síu</string>
-    <string name="cf_symmetry">Samhverfa sérsniðinnar síu</string>
-    <string name="cf_symmetry_0">Sínus-samhverfa</string>
-    <string name="cf_symmetry_1">Kósínus-samhverfa</string>
-    <string name="customizable_filter_coeffs">Breytur sérsníðanlegrar síu</string>
-    <string name="customizable_filter_coeffs_summary">ATH: Ef allar breytur eru 0, er þaggað niður í hljóði</string>
     <string name="hifi_mode">HiFi-hamur</string>
     <string name="hifi_mode_normal">Venjulegur</string>
     <string name="hifi_mode_him">Mikill impedans</string>

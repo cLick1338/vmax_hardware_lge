@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Ζωντανά</string>
     <string name="sound_preset_bass">Μπάσο</string>
     <string name="digital_filter_3">Προσαρμόσιμο φίλτρο</string>
-    <string name="customizable_filter_settings">Ρυθμίσεις προσαρμόσιμου φίλτρου</string>
-    <string name="cf_symmetry">Συμμετρία προσαρμοσμένου φίλτρου</string>
-    <string name="cf_symmetry_0">Ημίτονη συμμετρία</string>
-    <string name="cf_symmetry_1">Συνημίτονη συμμετρία</string>
-    <string name="customizable_filter_coeffs">Προσαρμόσιμοι συντελεστές φίλτρου</string>
-    <string name="customizable_filter_coeffs_summary">ΣΗΜΕΙΩΣΗ: Εάν όλοι οι συντελεστές είναι 0, ο ήχος θα είναι σε σίγαση</string>
     <string name="hifi_mode">Λειτουργία HiFi</string>
     <string name="hifi_mode_normal">Κανονική</string>
     <string name="hifi_mode_him">Υψηλή Αντίσταση</string>

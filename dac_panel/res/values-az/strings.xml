@@ -15,12 +15,6 @@
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter_3">Özəlləşdirilə bilən filtr</string>
-    <string name="customizable_filter_settings">Özəlləşdirilə bilən filtr ayarları</string>
-    <string name="cf_symmetry">Özəl filtr simmetriyası</string>
-    <string name="cf_symmetry_0">Sinus simmetriyası</string>
-    <string name="cf_symmetry_1">Kosinus simmetriyası</string>
-    <string name="customizable_filter_coeffs">Özəlləşdirilə bilən filtr əmsalları</string>
-    <string name="customizable_filter_coeffs_summary">QEYD: Əgər bütün əmsallar 0 olarsa, səs kəsiləcək</string>
     <string name="hifi_mode">HiFi rejimi</string>
     <string name="hifi_mode_normal">Normal</string>
     <string name="hifi_mode_him">Yüksək impedans</string>
