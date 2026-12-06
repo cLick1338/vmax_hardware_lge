@@ -54,7 +54,13 @@ static std::vector<KeyValue> sound_presets = {{"Normal", "0"},
 
 static std::vector<KeyValue> digital_filters = {{"Short", "0"},
                                                 {"Sharp", "1"},
-                                                {"Slow", "2"}};
+                                                {"Slow", "2"},
+                                                {"Custom", "3"},
+                                                {"Apodizing", "4"},
+                                                {"Minimum phase fast", "5"},
+                                                {"Minimum phase slow", "6"},
+                                                {"Hybrid", "7"},
+                                                {"Brick wall", "8"}};
 
 static std::vector<KeyValue> hifi_modes = {{"Auto", "3"},
                                            {"Low impedance", "0"},
@@ -365,6 +371,21 @@ bool DacControl::setDigitalFilterState(int32_t value) {
             break;
         case 3: // Custom
             filter = 3;
+            break;
+        case 4: // Apodizing fast roll-off 1 (ESS default, linear phase)
+            filter = 8;
+            break;
+        case 5: // Minimum phase fast roll-off
+            filter = 6;
+            break;
+        case 6: // Minimum phase slow roll-off
+            filter = 7;
+            break;
+        case 7: // Hybrid fast roll-off
+            filter = 10;
+            break;
+        case 8: // Brick wall
+            filter = 11;
             break;
         default:
             LOG(ERROR) << "DacControl::setDigitalFilterState: Invalid filter " << value;

@@ -130,9 +130,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
                     return true;
 
                 } else if (preference.getKey().equals(Constants.DIGITAL_FILTER_KEY)) {
-                    ListPreference lp = (ListPreference) preference;
-
-                    int digital_filter = lp.findIndexOfValue((String) newValue);
+                    int digital_filter = Integer.parseInt((String) newValue);  // entry values are DacControl indices
                     DacControlInterface.setDigitalFilter(digital_filter);
 
                     /* Custom filter panel should only show up with Filter [3] (fourth one) selected */
@@ -310,7 +308,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
             }
             if (DacControlInterface.getSupportedFeatures().contains(Feature.DigitalFilter)) {
                 digital_filter_list.setVisible(true);
-                digital_filter_list.setValueIndex(DacControlInterface.getDigitalFilter());
+                digital_filter_list.setValue(String.valueOf(DacControlInterface.getDigitalFilter()));
             }
             if (DacControlInterface.getSupportedFeatures().contains(Feature.BalanceLeft)
                     && DacControlInterface.getSupportedFeatures().contains(Feature.BalanceRight)) {

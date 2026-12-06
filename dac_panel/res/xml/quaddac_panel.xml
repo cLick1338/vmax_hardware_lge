@@ -63,7 +63,7 @@
             app:key="digital_filter_dropdown"
             app:title="@string/digital_filter"
             app:summary="%s"
-            app:entries="@array/digital_filter_entry_values"
+            app:entries="@array/digital_filter_entries"
             app:entryValues="@array/digital_filter_entry_values"
             app:isPreferenceVisible="false" />
 
