@@ -81,6 +81,11 @@ class DacControl : public IDacControl {
 
     Return<void> getOutputStatus(getOutputStatus_cb _hidl_cb) override;
 
+    Return<bool> setCustomFilter(int32_t symmetry, const hidl_vec<int32_t>& stage1,
+                                 const hidl_vec<int32_t>& stage2) override;
+
+    Return<void> getCustomFilter(getCustomFilter_cb _hidl_cb) override;
+
     std::map<Feature, FeatureStates> mSupportedStates;
     std::vector<Feature> mSupportedFeatures;
 

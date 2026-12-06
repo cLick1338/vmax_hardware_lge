@@ -228,4 +228,43 @@ public class QuadDAC {
         });
         return result[0];
     }
+
+    /* Whole custom filter (slot 3): 24-bit coefficients, stage 1 at 2x (empty = built-in), 14 stage 2 at 4x */
+    public static class CustomFilter {
+        public int symmetry;
+        public int[] stage1;
+        public int[] stage2;
+    }
+
+    public static boolean setCustomFilter(CustomFilter filter) throws RemoteException
+    {
+        return dac21 != null && dac21.setCustomFilter(filter.symmetry,
+                toList(filter.stage1), toList(filter.stage2));
+    }
+
+    /* As loaded in the driver (stage 1 always 128 taps); null if unavailable */
+    public static CustomFilter getCustomFilter() throws RemoteException
+    {
+        if (dac21 == null)
+            return null;
+        CustomFilter[] result = new CustomFilter[1];
+        dac21.getCustomFilter((ok, symmetry, stage1, stage2) -> {
+            if (!ok)
+                return;
+            CustomFilter f = new CustomFilter();
+            f.symmetry = symmetry;
+            f.stage1 = stage1.stream().mapToInt(Integer::intValue).toArray();
+            f.stage2 = stage2.stream().mapToInt(Integer::intValue).toArray();
+            result[0] = f;
+        });
+        return result[0];
+    }
+
+    private static ArrayList<Integer> toList(int[] values)
+    {
+        ArrayList<Integer> list = new ArrayList<>(values.length);
+        for (int v : values)
+            list.add(v);
+        return list;
+    }
 }

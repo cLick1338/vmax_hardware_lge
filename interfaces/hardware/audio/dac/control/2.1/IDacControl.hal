@@ -10,4 +10,20 @@ interface IDacControl extends @2.0::IDacControl {
     * ok is false if the kernel does not expose it.
     */
     getOutputStatus() generates (bool ok, OutputStatus status);
+
+    /**
+    * Replaces the whole custom filter (slot 3) in one go and stores it.
+    * symmetry: 0 sine (27-tap stage 2), 1 cosine (28-tap).
+    * stage1: up to 128 coefficients at 2x, zero padded; empty = the kernel's built-in stage 1.
+    * stage2: the 14 unique stage 2 coefficients at 4x.
+    * Coefficients are 24-bit signed (1.0 = 8388608). Fails without changing anything if a value is
+    * out of range, a length is wrong, or a stage is all zero.
+    */
+    setCustomFilter(int32_t symmetry, vec<int32_t> stage1, vec<int32_t> stage2) generates (bool ok);
+
+    /**
+    * Returns the custom filter as loaded in the driver: stage1 always has 128 entries.
+    * ok is false if the driver cannot be read.
+    */
+    getCustomFilter() generates (bool ok, int32_t symmetry, vec<int32_t> stage1, vec<int32_t> stage2);
 };

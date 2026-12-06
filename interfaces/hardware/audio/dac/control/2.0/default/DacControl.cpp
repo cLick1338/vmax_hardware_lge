@@ -538,6 +538,44 @@ static int32_t clampCustomFilterCoeff(int64_t value) {
     return static_cast<int32_t>(std::clamp<int64_t>(value, -8388608, 8388607));
 }
 
+static constexpr size_t kStage1Taps = 128;
+static constexpr size_t kStage1PerProp = 8;  // 8 x "-8388608," fits a 92-char property value
+
+static std::string stage1Prop(size_t chunk) {
+    return PROPERTY_CUSTOM_FILTER_STAGE1 + std::to_string(chunk);
+}
+
+// Stored custom stage 1; empty = the kernel's built-in one
+static std::vector<int32_t> getStoredStage1() {
+    std::vector<int32_t> taps;
+    char value[PROPERTY_VALUE_MAX];
+    for (size_t c = 0; c < kStage1Taps / kStage1PerProp; c++) {
+        property_get(stage1Prop(c).c_str(), value, "");
+        if (value[0] == '\0')
+            break;
+        for (const auto& tok : android::base::Split(value, ",")) {
+            int32_t v;
+            if (taps.size() == kStage1Taps || !android::base::ParseInt(tok, &v, -8388608, 8388607)) {
+                LOG(ERROR) << "DacControl: invalid stored stage 1, using the built-in one";
+                return {};
+            }
+            taps.push_back(v);
+        }
+    }
+    return taps;
+}
+
+static bool storeStage1(const std::vector<int32_t>& taps) {
+    bool ok = true;
+    for (size_t c = 0; c < kStage1Taps / kStage1PerProp; c++) {
+        std::vector<std::string> chunk;
+        for (size_t i = c * kStage1PerProp; i < std::min(taps.size(), (c + 1) * kStage1PerProp); i++)
+            chunk.push_back(std::to_string(taps[i]));
+        ok &= property_set(stage1Prop(c).c_str(), android::base::Join(chunk, ",").c_str()) == 0;
+    }
+    return ok;
+}
+
 Return<int32_t> DacControl::getCustomFilterCoeff(int32_t coeffIndex) {
     bool allZero = true;
     for (const auto& prop : PROPERTY_CUSTOM_FILTER_COEFFS)
@@ -561,6 +599,8 @@ std::string DacControl::parseUpdatedCustomFilterData() {
         if(i < 13) /* Last element doesn't need to have a comma appended after it */
             filter_data.append(",");
     }
+    for (int32_t tap : getStoredStage1())  // none = the kernel restores its built-in stage 1
+        filter_data.append(",").append(std::to_string(tap));
 
     return filter_data;
 }
@@ -626,6 +666,7 @@ Return<bool> DacControl::resetCustomFilterCoeffs() {
     }
 
     property_set(PROPERTY_CUSTOM_FILTER_SYMMETRY, "0");  // the stock set is sine-symmetric
+    storeStage1({});
     for (int i = 0; i < 14; i++) {
         rc = property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(i).c_str(),
                           std::to_string(kDefaultCustomFilterCoeffs[i]).c_str());
@@ -637,6 +678,60 @@ Return<bool> DacControl::resetCustomFilterCoeffs() {
     set(customFilterPath, parseUpdatedCustomFilterData());
 
     return true;
+}
+
+Return<bool> DacControl::setCustomFilter(int32_t symmetry, const hidl_vec<int32_t>& stage1,
+                                         const hidl_vec<int32_t>& stage2) {
+    if(std::find(mSupportedFeatures.begin(), mSupportedFeatures.end(), Feature::CustomFilter) == mSupportedFeatures.end()) {
+        LOG(ERROR) << "DacControl::setCustomFilter: tried to set custom filter control on unsupported device";
+        return false;
+    }
+
+    auto inRange = [](int32_t v) { return v >= -8388608 && v <= 8388607; };
+    auto allZero = [](const hidl_vec<int32_t>& v) {
+        return std::all_of(v.begin(), v.end(), [](int32_t x) { return x == 0; });
+    };
+    if ((symmetry != 0 && symmetry != 1) || stage2.size() != 14 || stage1.size() > kStage1Taps ||
+            !std::all_of(stage1.begin(), stage1.end(), inRange) ||
+            !std::all_of(stage2.begin(), stage2.end(), inRange) ||
+            allZero(stage2) || (stage1.size() > 0 && allZero(stage1))) {
+        LOG(ERROR) << "DacControl::setCustomFilter: invalid filter";
+        return false;
+    }
+
+    bool ok = property_set(PROPERTY_CUSTOM_FILTER_SYMMETRY, std::to_string(symmetry).c_str()) == 0;
+    for (size_t i = 0; i < 14; i++)
+        ok &= property_set(PROPERTY_CUSTOM_FILTER_COEFFS.at(i).c_str(), std::to_string(stage2[i]).c_str()) == 0;
+    ok &= storeStage1(std::vector<int32_t>(stage1.begin(), stage1.end()));
+    if (!ok)
+        LOG(ERROR) << "DacControl::setCustomFilter: failed to store the filter";
+
+    return set(customFilterPath, parseUpdatedCustomFilterData()) && ok;  // one write programs both stages
+}
+
+Return<void> DacControl::getCustomFilter(getCustomFilter_cb _hidl_cb) {
+    std::vector<int32_t> values;  // shape, symmetry, 14 stage 2, 128 stage 1
+    std::ifstream file(customFilterPath);
+    std::string line;
+    if (file.is_open() && std::getline(file, line)) {
+        for (const auto& tok : android::base::Split(android::base::Trim(line), ",")) {
+            int32_t v;
+            if (!android::base::ParseInt(tok, &v)) {
+                values.clear();
+                break;
+            }
+            values.push_back(v);
+        }
+    }
+    if (values.size() != 16 + kStage1Taps) {
+        LOG(ERROR) << "DacControl::getCustomFilter: unreadable driver state";
+        _hidl_cb(false, 0, hidl_vec<int32_t>(), hidl_vec<int32_t>());
+        return Void();
+    }
+    hidl_vec<int32_t> stage2 = std::vector<int32_t>(values.begin() + 2, values.begin() + 16);
+    hidl_vec<int32_t> stage1 = std::vector<int32_t>(values.begin() + 16, values.end());
+    _hidl_cb(true, values[1], stage1, stage2);
+    return Void();
 }
 
 // Output status, from the driver's key=value status file

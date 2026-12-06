@@ -45,6 +45,7 @@
 
 #define PROPERTY_CUSTOM_FILTER_SHAPE       "persist.vendor.audio.ess.customFilterShape"
 #define PROPERTY_CUSTOM_FILTER_SYMMETRY    "persist.vendor.audio.ess.customFilterSymmetry"
+#define PROPERTY_CUSTOM_FILTER_STAGE1      "persist.vendor.audio.ess.customFilterStage1_" // + chunk 0..15, 8 taps each
 extern std::vector<std::string> PROPERTY_CUSTOM_FILTER_COEFFS;
 
 #ifndef PROPRIETARY_AUDIO_MODULE
