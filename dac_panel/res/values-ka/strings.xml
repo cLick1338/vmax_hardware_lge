@@ -15,9 +15,6 @@
     <string name="sound_preset_live">ცოცხალი</string>
     <string name="sound_preset_bass">ბოხი</string>
     <string name="digital_filter">ციფრული ფილტრი</string>
-    <string name="digital_filter_0">მოკლე</string>
-    <string name="digital_filter_1">მკვეთრი</string>
-    <string name="digital_filter_2">ნელი</string>
     <string name="digital_filter_3">მორგებადი ფილტრი</string>
     <string name="customizable_filter_settings">მორგებადი ფილტრის პარამეტრები</string>
     <string name="cf_shape">მორგებული ფილტრის მოხაზულობა</string>

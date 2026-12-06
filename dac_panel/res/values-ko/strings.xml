@@ -15,9 +15,6 @@
     <string name="sound_preset_live">현장감 있게</string>
     <string name="sound_preset_bass">저음 강화</string>
     <string name="digital_filter">디지털 필터</string>
-    <string name="digital_filter_0">기본 (Short)</string>
-    <string name="digital_filter_1">자연스럽게 (Sharp)</string>
-    <string name="digital_filter_2">깨끗하게 (Slow)</string>
     <string name="digital_filter_3">사용자 정의 필터</string>
     <string name="customizable_filter_settings">사용자 정의 필터 설정</string>
     <string name="cf_shape">사용자 정의 필터 모양</string>

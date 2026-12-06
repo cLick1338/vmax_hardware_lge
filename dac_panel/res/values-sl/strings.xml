@@ -15,9 +15,6 @@
     <string name="sound_preset_live">V živo</string>
     <string name="sound_preset_bass">Nizki toni</string>
     <string name="digital_filter">Digitalni filter</string>
-    <string name="digital_filter_0">Kratki</string>
-    <string name="digital_filter_1">Oster</string>
-    <string name="digital_filter_2">Počasen</string>
     <string name="digital_filter_3">Prilagodljiv filter</string>
     <string name="customizable_filter_settings">Nastavitve prilagodljivega filtra</string>
     <string name="cf_shape">Oblika filtra po meri</string>

@@ -15,9 +15,6 @@
     <string name="sound_preset_live">ライブ</string>
     <string name="sound_preset_bass">バス</string>
     <string name="digital_filter">デジタルフィルター</string>
-    <string name="digital_filter_0">ショート</string>
-    <string name="digital_filter_1">シャープ</string>
-    <string name="digital_filter_2">スロー</string>
     <string name="digital_filter_3">カスタムフィルタ</string>
     <string name="customizable_filter_settings">カスタムフィルタの設定</string>
     <string name="cf_shape">カスタムフィルタ形状</string>

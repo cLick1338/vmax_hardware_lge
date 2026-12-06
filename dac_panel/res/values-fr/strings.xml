@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Direct</string>
     <string name="sound_preset_bass">Basses</string>
     <string name="digital_filter">Filtre numérique</string>
-    <string name="digital_filter_0">Rapide</string>
-    <string name="digital_filter_1">Net</string>
-    <string name="digital_filter_2">Lent</string>
     <string name="digital_filter_3">Filtre personnalisable</string>
     <string name="customizable_filter_settings">Paramètres du filtre personnalisable</string>
     <string name="cf_shape">Forme du filtre personnalisé</string>

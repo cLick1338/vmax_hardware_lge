@@ -15,9 +15,6 @@
     <string name="sound_preset_live">زنده</string>
     <string name="sound_preset_bass">بم</string>
     <string name="digital_filter">فیلتر دیجیتال</string>
-    <string name="digital_filter_0">کوتاه</string>
-    <string name="digital_filter_1">تیز</string>
-    <string name="digital_filter_2">کند</string>
     <string name="digital_filter_3">فیلتر قابل تنظیم</string>
     <string name="customizable_filter_settings">تنظیمات فیلتر قابل تنظیم</string>
     <string name="cf_shape">شکل فیلتر سفارشی</string>

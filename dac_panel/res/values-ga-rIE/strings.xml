@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Beo</string>
     <string name="sound_preset_bass">Dord</string>
     <string name="digital_filter">Scagaire digiteach</string>
-    <string name="digital_filter_0">Gearr</string>
-    <string name="digital_filter_1">Géar</string>
-    <string name="digital_filter_2">Mall</string>
     <string name="digital_filter_3">Scagaire Inoiriúnaithe</string>
     <string name="customizable_filter_settings">Socruithe Scagaire Inoiriúnaithe</string>
     <string name="cf_shape">Cruth Scagaire Saincheaptha</string>

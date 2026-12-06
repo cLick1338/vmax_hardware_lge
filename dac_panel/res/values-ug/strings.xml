@@ -15,9 +15,6 @@
     <string name="sound_preset_live">بىۋاستە</string>
     <string name="sound_preset_bass">تۆۋەن ئاۋاز</string>
     <string name="digital_filter">رەقەملىك سۈزگۈچ</string>
-    <string name="digital_filter_0">قىسقا</string>
-    <string name="digital_filter_1">ئىتتىك</string>
-    <string name="digital_filter_2">ئاستا</string>
     <string name="digital_filter_3">ئىختىيارىي سۈزگۈچ</string>
     <string name="customizable_filter_settings">ئىختىيارىي سۈزگۈچ تەڭشىكى</string>
     <string name="cf_shape">ئىختىيارى سۈزگۈچ شەكلى</string>

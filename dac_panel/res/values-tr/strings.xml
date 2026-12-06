@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bas</string>
     <string name="digital_filter">Dijital filtre</string>
-    <string name="digital_filter_0">Kısa</string>
-    <string name="digital_filter_1">Keskin</string>
-    <string name="digital_filter_2">Yavaş</string>
     <string name="digital_filter_3">Kişiselleştirilebilen Süzgeç</string>
     <string name="customizable_filter_settings">Kişiselleştirilebilen Süzgeç Ayarları</string>
     <string name="cf_shape">Kişiselleştirilmiş Süzgeç Şekli</string>

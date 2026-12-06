@@ -52,13 +52,13 @@ static std::vector<KeyValue> sound_presets = {{"Normal", "0"},
                                               {"Live", "3"},
                                               {"Bass", "4"}};
 
-static std::vector<KeyValue> digital_filters = {{"Short", "0"},
-                                                {"Sharp", "1"},
-                                                {"Slow", "2"},
+static std::vector<KeyValue> digital_filters = {{"MP apodizing (LG Short)", "0"},
+                                                {"LP fast (LG Sharp)", "1"},
+                                                {"LP slow (LG Slow)", "2"},
                                                 {"Custom", "3"},
-                                                {"Apodizing", "4"},
-                                                {"Minimum phase fast", "5"},
-                                                {"Minimum phase slow", "6"},
+                                                {"LP apodizing", "4"},
+                                                {"MP fast", "5"},
+                                                {"MP slow", "6"},
                                                 {"Hybrid", "7"},
                                                 {"Brick wall", "8"}};
 
@@ -360,13 +360,13 @@ bool DacControl::setDigitalFilterState(int32_t value) {
     int filter;
 
     switch(value) {
-        case 0: // Short
+        case 0: // Short = apodizing fast roll-off 2 (minimum phase)
             filter = 9;
             break;
-        case 1: // Sharp
+        case 1: // Sharp = linear phase fast roll-off
             filter = 4;
             break;
-        case 2: // Slow
+        case 2: // Slow = linear phase slow roll-off
             filter = 5;
             break;
         case 3: // Custom

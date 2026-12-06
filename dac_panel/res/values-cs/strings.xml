@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Živý</string>
     <string name="sound_preset_bass">Basy</string>
     <string name="digital_filter">Digitální filtr</string>
-    <string name="digital_filter_0">Short</string>
-    <string name="digital_filter_1">Sharp</string>
-    <string name="digital_filter_2">Slow</string>
     <string name="digital_filter_3">Vlastní filtr</string>
     <string name="customizable_filter_settings">Nastavení vlastního filtru</string>
     <string name="cf_shape">Tvar vlastního filtru</string>

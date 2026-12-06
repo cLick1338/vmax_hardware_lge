@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter">Filtru digital</string>
-    <string name="digital_filter_0">Scurt</string>
-    <string name="digital_filter_1">Ascuţit</string>
-    <string name="digital_filter_2">Încet</string>
     <string name="digital_filter_3">Filtru Personalizabil</string>
     <string name="customizable_filter_settings">Setări Filtru Personalizabil</string>
     <string name="cf_shape">Formă Filtru Personalizabil</string>

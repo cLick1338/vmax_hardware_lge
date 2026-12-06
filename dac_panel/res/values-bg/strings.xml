@@ -15,9 +15,6 @@
     <string name="sound_preset_live">На живо</string>
     <string name="sound_preset_bass">Бас</string>
     <string name="digital_filter">Цифров филтър</string>
-    <string name="digital_filter_0">Къс</string>
-    <string name="digital_filter_1">Остър</string>
-    <string name="digital_filter_2">Бавен</string>
     <string name="digital_filter_3">Персонализиран филтър</string>
     <string name="customizable_filter_settings">Настройки на персонализирания филтър</string>
     <string name="cf_shape">Персонализиране формата на филтъра</string>

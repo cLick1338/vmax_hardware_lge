@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Canlı</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter">Rəqəmsal filtr</string>
-    <string name="digital_filter_0">Qısa</string>
-    <string name="digital_filter_1">Kəskin</string>
-    <string name="digital_filter_2">Yavaş</string>
     <string name="digital_filter_3">Özəlləşdirilə bilən filtr</string>
     <string name="customizable_filter_settings">Özəlləşdirilə bilən filtr ayarları</string>
     <string name="cf_shape">Özəl filtr forması</string>

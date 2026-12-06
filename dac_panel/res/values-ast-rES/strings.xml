@@ -14,8 +14,6 @@
     <string name="sound_preset_live">En direutu</string>
     <string name="sound_preset_bass">Graves</string>
     <string name="digital_filter">Filtru dixital</string>
-    <string name="digital_filter_0">Curtiu</string>
-    <string name="digital_filter_2">Lentu</string>
     <string name="digital_filter_3">Filtru personalizable</string>
     <string name="customizable_filter_settings">Configuración del filtru personalizable</string>
     <string name="cf_shape_0">Graves amenorgaos con rapideza</string>

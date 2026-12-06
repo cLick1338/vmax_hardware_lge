@@ -23,15 +23,15 @@
 
     <string name="digital_filter">Digital filter</string>
 
-    <string name="digital_filter_0">Short</string>
-    <string name="digital_filter_1">Sharp</string>
-    <string name="digital_filter_2">Slow</string>
     <string name="digital_filter_3">Customizable Filter</string>
-    <string name="digital_filter_apodizing">Apodizing</string>
-    <string name="digital_filter_min_fast">Minimum phase fast</string>
-    <string name="digital_filter_min_slow">Minimum phase slow</string>
-    <string name="digital_filter_hybrid">Hybrid</string>
+    <string name="digital_filter_lin_fast">LP fast (LG Sharp)</string>
+    <string name="digital_filter_lin_slow">LP slow (LG Slow)</string>
+    <string name="digital_filter_lin_apodizing">LP apodizing</string>
     <string name="digital_filter_brick_wall">Brick wall</string>
+    <string name="digital_filter_min_fast">MP fast</string>
+    <string name="digital_filter_min_slow">MP slow</string>
+    <string name="digital_filter_min_apodizing">MP apodizing (LG Short)</string>
+    <string name="digital_filter_hybrid">Hybrid</string>
 
     <string name="customizable_filter_settings">Customizable Filter Settings</string>
 

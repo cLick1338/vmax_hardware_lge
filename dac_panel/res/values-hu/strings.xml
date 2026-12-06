@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Élő</string>
     <string name="sound_preset_bass">Basszus</string>
     <string name="digital_filter">Digitális szűrő</string>
-    <string name="digital_filter_0">Rövid</string>
-    <string name="digital_filter_1">Éles</string>
-    <string name="digital_filter_2">Lassú</string>
     <string name="digital_filter_3">Testreszabható szűrő</string>
     <string name="customizable_filter_settings">A szűrő beállításai</string>
     <string name="cf_shape">Egyéni szűrőforma</string>

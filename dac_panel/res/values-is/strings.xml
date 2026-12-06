@@ -14,9 +14,6 @@
     <string name="sound_preset_live">Lifandi</string>
     <string name="sound_preset_bass">Bassi</string>
     <string name="digital_filter">Stafræn sía</string>
-    <string name="digital_filter_0">Stutt</string>
-    <string name="digital_filter_1">Skörp</string>
-    <string name="digital_filter_2">Hægt</string>
     <string name="digital_filter_3">Sérsníðanleg sía</string>
     <string name="customizable_filter_settings">Stillingar sérsníðanlegrar síu</string>
     <string name="cf_shape">Lögun sérsniðinnar síu</string>

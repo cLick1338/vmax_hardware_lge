@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Drejtpërdrejt</string>
     <string name="sound_preset_bass">Basi</string>
     <string name="digital_filter">Filtër dixhital</string>
-    <string name="digital_filter_0">E shkurtër</string>
-    <string name="digital_filter_1">I mprehtë</string>
-    <string name="digital_filter_2">Ngadalë</string>
     <string name="digital_filter_3">Filtër i personalizueshëm</string>
     <string name="customizable_filter_settings">Cilësimet e personalizueshme të filtrit</string>
     <string name="cf_shape">Forma e personalizuar e filtrit</string>

@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Dal vîf</string>
     <string name="sound_preset_bass">Bas</string>
     <string name="digital_filter">Filtri digjitâl</string>
-    <string name="digital_filter_0">Curt</string>
-    <string name="digital_filter_1">Net</string>
-    <string name="digital_filter_2">Lent</string>
     <string name="digital_filter_3">Filtri personalizabil</string>
     <string name="customizable_filter_settings">Impostazions filtri personalizabil</string>
     <string name="cf_shape">Forme dal filtri personalizabil</string>

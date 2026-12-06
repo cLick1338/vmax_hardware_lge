@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Live</string>
     <string name="sound_preset_bass">Bass</string>
     <string name="digital_filter">Digital filter</string>
-    <string name="digital_filter_0">Short</string>
-    <string name="digital_filter_1">Sharp</string>
-    <string name="digital_filter_2">Slow</string>
     <string name="digital_filter_3">Customizable Filter</string>
     <string name="customizable_filter_settings">Customizable Filter Settings</string>
     <string name="cf_shape">Custom Filter Shape</string>

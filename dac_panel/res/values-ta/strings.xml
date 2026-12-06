@@ -15,9 +15,6 @@
     <string name="sound_preset_live">நேரடி</string>
     <string name="sound_preset_bass">தாழ்கேளொலி</string>
     <string name="digital_filter">எண்வடிப்பி</string>
-    <string name="digital_filter_0">குறுமை</string>
-    <string name="digital_filter_1">கூர்மை</string>
-    <string name="digital_filter_2">மெதுமை</string>
     <string name="digital_filter_3">தனிப்பயனாக்கத் தக்க வடிகட்டி</string>
     <string name="customizable_filter_settings">தனிப்பயனாக்கத் தக்க வடிகட்டி அமைப்புகள்</string>
     <string name="cf_shape">தனிப்பயன் வடிகட்டி வடிவம்</string>

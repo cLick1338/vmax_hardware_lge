@@ -6,9 +6,6 @@
     <string name="sound_preset_live">In direta</string>
     <string name="sound_preset_bass">Bàscios</string>
     <string name="digital_filter">Filtru digitale</string>
-    <string name="digital_filter_0">Curtzu</string>
-    <string name="digital_filter_1">Lìmpiu</string>
-    <string name="digital_filter_2">Lentu</string>
     <string name="digital_filter_3">Filtru personalizàbile</string>
     <string name="customizable_filter_settings">Cunfiguratzione de su filtru personalizàbile</string>
     <string name="cf_shape">Forma de su filtru personalizadu</string>

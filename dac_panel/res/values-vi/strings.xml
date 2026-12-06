@@ -15,9 +15,6 @@
     <string name="sound_preset_live">Trực tiếp</string>
     <string name="sound_preset_bass">Âm trầm</string>
     <string name="digital_filter">Bộ lọc kỹ thuật số</string>
-    <string name="digital_filter_0">Ngắn</string>
-    <string name="digital_filter_1">Sắc nét</string>
-    <string name="digital_filter_2">Chậm</string>
     <string name="digital_filter_3">Bộ lọc có thể tùy chỉnh</string>
     <string name="customizable_filter_settings">Cài đặt bộ lọc có thể tùy chỉnh</string>
     <string name="cf_shape">Tùy chỉnh Bộ lọc Sắc nét</string>

@@ -15,9 +15,6 @@
     <string name="sound_preset_live">חי</string>
     <string name="sound_preset_bass">בס</string>
     <string name="digital_filter">מסנן דיגיטלי</string>
-    <string name="digital_filter_0">קצר</string>
-    <string name="digital_filter_1">חד</string>
-    <string name="digital_filter_2">איטי</string>
     <string name="digital_filter_3">מסנן הניתן להתאמה אישית</string>
     <string name="customizable_filter_settings">הגדרות סינון הניתנות להתאמה אישית</string>
     <string name="cf_shape">צורת סינון מותאמת אישית</string>
