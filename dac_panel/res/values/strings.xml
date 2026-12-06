@@ -86,5 +86,63 @@
     <string name="dac_tile_off">Off</string>
     <string name="dac_tile_subtitle"><xliff:g id="state" example="48 kHz/24-bit">%1$s</xliff:g> · <xliff:g id="impedance" example="32 Ω">%2$s</xliff:g></string>
 
-</resources>
+    <!-- Vmax: OSF response plot and filter designer -->
+    <string name="filter_plot_frequency">Frequency</string>
+    <string name="filter_plot_impulse">Impulse</string>
+    <string name="filter_plot_approximation">Approximation - <xliff:g id="rate" example="44.1 kHz">%1$s</xliff:g></string>
+    <string name="filter_khz"><xliff:g id="value" example="20.7">%1$s</xliff:g> kHz</string>
+    <string name="filter_db"><xliff:g id="value" example="−21">%1$s</xliff:g> dB</string>
+    <string name="filter_ms"><xliff:g id="value" example="0.44">%1$s</xliff:g> ms</string>
+    <string name="filter_percent"><xliff:g id="value" example="26">%1$d</xliff:g> %%</string>
+    <string name="filter_unit_khz">kHz</string>
+    <string name="filter_unit_db">dB</string>
+    <string name="filter_unit_ms">ms</string>
+    <string name="filter_minus_3db">−3 dB at</string>
+    <string name="filter_flat_to">Flat to (±0.1 dB)</string>
+    <string name="filter_at_nyquist">At Nyquist (<xliff:g id="nyquist" example="22.05 kHz">%1$s</xliff:g>)</string>
+    <string name="filter_images">Images</string>
+    <string name="filter_pre_ringing">Pre-ringing</string>
+    <string name="filter_none">None</string>
+    <string name="filter_delay">Delay</string>
+    <string name="filter_overshoot">Step overshoot</string>
+    <string name="filter_designer">Filter designer</string>
+    <string name="filter_legend_design">Design</string>
+    <string name="filter_legend_current">Current: <xliff:g id="filter" example="LP fast">%1$s</xliff:g></string>
+    <string name="filter_load_preset">Load preset</string>
+    <string name="filter_preset_intermediate">Intermediate phase</string>
+    <string name="filter_preset_intermediate_apodizing">Intermediate phase, apodizing</string>
+    <string name="filter_preset_lg_stock">LG stock (Customizable Filter)</string>
+    <string name="filter_preset_lg_slot0">LG slot 0 (MP fast)</string>
+    <string name="filter_preset_lg_slot2">LG slot 2 (LP fast)</string>
+    <string name="filter_phase">Phase</string>
+    <string name="filter_phase_minimum">Minimum</string>
+    <string name="filter_phase_linear">Linear</string>
+    <string name="filter_phase_intermediate">Intermediate (<xliff:g id="percent" example="50">%1$d</xliff:g> %%)</string>
+    <string name="filter_cutoff">Cutoff (−3 dB)</string>
+    <string name="filter_rolloff">Roll-off</string>
+    <string name="filter_rolloff_sharp">Sharp</string>
+    <string name="filter_rolloff_gentle">Gentle</string>
+    <string name="filter_fully_attenuated">Fully attenuated by <xliff:g id="frequency" example="24.3 kHz">%1$s</xliff:g></string>
+    <string name="filter_apodizing">Apodizing</string>
+    <string name="filter_apodizing_summary">Fully attenuated by <xliff:g id="nyquist" example="22.05 kHz">%1$s</xliff:g> (Nyquist)</string>
+    <string name="filter_advanced">Advanced</string>
+    <string name="filter_headroom">Headroom</string>
+    <string name="filter_warn_leaky">Leaky: images of the music above −60 dB get through</string>
+    <string name="filter_warn_cutoff">This cutoff can\'t be reached with this roll-off</string>
+    <string name="filter_warn_headroom">Headroom raised to <xliff:g id="db" example="1.5">%1$s</xliff:g> dB so the coefficients fit in 24 bits</string>
+    <string name="filter_apply">Apply</string>
+    <string name="filter_compare">Compare: <xliff:g id="filter" example="LP fast">%1$s</xliff:g></string>
+    <string name="filter_back_to_design">Back to design</string>
+    <string name="filter_export">Export…</string>
+    <string name="filter_import">Import…</string>
+    <string name="filter_apply_failed">Couldn\'t apply the filter</string>
+    <string name="filter_exported">Exported <xliff:g id="file" example="es9218p-filter.txt">%1$s</xliff:g></string>
+    <string name="filter_import_failed">Couldn\'t import: <xliff:g id="reason" example="not a filter file">%1$s</xliff:g></string>
+    <string name="filter_import_not_filter">not a filter file</string>
+    <string name="filter_import_stage1_long">stage 1 has more than 128 values</string>
+    <string name="filter_import_stage2_count">stage 2 needs 14 values</string>
+    <string name="filter_import_range">values must be whole numbers from −8388608 to 8388607</string>
+    <string name="filter_import_zero">a stage is all zeros</string>
+    <string name="filter_export_name" translatable="false">es9218p-filter.txt</string>
 
+</resources>

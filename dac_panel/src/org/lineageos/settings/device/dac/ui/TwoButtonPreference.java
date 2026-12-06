@@ -11,10 +11,10 @@ import androidx.preference.PreferenceViewHolder;
 
 import org.lineageos.settings.device.dac.R;
 
-// One row with a button at the start and one at the end
+// One row with a button at the start and one (or two) at the end
 public class TwoButtonPreference extends Preference {
-    private CharSequence startText, endText;
-    private View.OnClickListener startListener, endListener;
+    private CharSequence startText, endText, extraText;
+    private View.OnClickListener startListener, endListener, extraListener;
 
     public TwoButtonPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -34,16 +34,27 @@ public class TwoButtonPreference extends Preference {
         notifyChanged();
     }
 
+    // shown before the end button; gone without text
+    public void setExtraEndButton(CharSequence text, View.OnClickListener listener) {
+        extraText = text;
+        extraListener = listener;
+        notifyChanged();
+    }
+
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         bind((Button) holder.findViewById(R.id.button_start), startText, startListener);
         bind((Button) holder.findViewById(R.id.button_end), endText, endListener);
+        Button extra = (Button) holder.findViewById(R.id.button_end_extra);
+        bind(extra, extraText, extraListener);
+        if (extraText == null) extra.setVisibility(View.GONE);
     }
 
     private void bind(Button button, CharSequence text, View.OnClickListener listener) {
         button.setText(text);
         button.setOnClickListener(listener);
-        button.setEnabled(isEnabled());
+        button.setEnabled(isEnabled() && listener != null);
+        button.setVisibility(text == null ? View.INVISIBLE : View.VISIBLE);
     }
 }

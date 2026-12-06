@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vmax: OSF filter designer -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <org.lineageos.settings.device.dac.ui.TwoButtonPreference
+        app:key="designer_file_buttons" />
+
+    <org.lineageos.settings.device.dac.ui.FilterPlotPreference
+        app:key="designer_plot" />
+
+    <Preference
+        app:key="designer_warnings"
+        app:selectable="false"
+        app:isPreferenceVisible="false" />
+
+    <org.lineageos.settings.device.dac.ui.LabeledSeekBarPreference
+        app:key="designer_phase"
+        app:title="@string/filter_phase" />
+
+    <org.lineageos.settings.device.dac.ui.LabeledSeekBarPreference
+        app:key="designer_cutoff"
+        app:title="@string/filter_cutoff" />
+
+    <org.lineageos.settings.device.dac.ui.LabeledSeekBarPreference
+        app:key="designer_rolloff"
+        app:title="@string/filter_rolloff" />
+
+    <SwitchPreference
+        app:key="designer_apodizing"
+        app:title="@string/filter_apodizing"
+        app:persistent="false" />
+
+    <org.lineageos.settings.device.dac.ui.TwoButtonPreference
+        app:key="designer_buttons" />
+
+    <PreferenceCategory
+        app:title="@string/filter_advanced">
+
+        <org.lineageos.settings.device.dac.ui.LabeledSeekBarPreference
+            app:key="designer_headroom"
+            app:title="@string/filter_headroom" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

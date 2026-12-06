@@ -8,7 +8,10 @@ import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.SystemProperties;
 
+import org.lineageos.settings.device.dac.dsp.LgFilters;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import vendor.lge.hardware.audio.dac.control.V2_0.Feature;
 import vendor.lge.hardware.audio.dac.control.V2_0.FeatureStates;
@@ -246,18 +249,36 @@ public class QuadDAC {
     public static CustomFilter getCustomFilter() throws RemoteException
     {
         if (dac21 == null)
-            return null;
+            return legacyCustomFilter();
         CustomFilter[] result = new CustomFilter[1];
-        dac21.getCustomFilter((ok, symmetry, stage1, stage2) -> {
-            if (!ok)
-                return;
-            CustomFilter f = new CustomFilter();
-            f.symmetry = symmetry;
-            f.stage1 = stage1.stream().mapToInt(Integer::intValue).toArray();
-            f.stage2 = stage2.stream().mapToInt(Integer::intValue).toArray();
-            result[0] = f;
-        });
+        try {
+            dac21.getCustomFilter((ok, symmetry, stage1, stage2) -> {
+                if (!ok)
+                    return;
+                CustomFilter f = new CustomFilter();
+                f.symmetry = symmetry;
+                f.stage1 = stage1.stream().mapToInt(Integer::intValue).toArray();
+                f.stage2 = stage2.stream().mapToInt(Integer::intValue).toArray();
+                result[0] = f;
+            });
+        } catch (RemoteException e) {
+            return legacyCustomFilter(); // HAL 2.1 from before getCustomFilter
+        }
         return result[0];
+    }
+
+    // HAL 2.0 / old kernel: LG's stock stage 1 with the panel's symmetry and stage 2
+    private static CustomFilter legacyCustomFilter() throws RemoteException
+    {
+        if (dac == null || !getSupportedFeatures().contains(Feature.CustomFilter))
+            return null;
+        CustomFilter f = new CustomFilter();
+        f.symmetry = getCustomFilterSymmetry();
+        f.stage1 = Arrays.copyOf(LgFilters.SLOT3_STAGE1, 128);
+        f.stage2 = new int[14];
+        for (int i = 0; i < 14; i++)
+            f.stage2[i] = getCustomFilterCoeff(i);
+        return f;
     }
 
     private static ArrayList<Integer> toList(int[] values)

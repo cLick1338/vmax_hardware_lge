@@ -23,14 +23,19 @@ import androidx.preference.SeekBarPreference;
 import android.util.Log;
 import android.view.MenuItem;
 
+import org.lineageos.settings.device.dac.dsp.FilterResponse;
 import org.lineageos.settings.device.dac.ui.BalancePreference;
+import org.lineageos.settings.device.dac.ui.FilterPlotPreference;
 import org.lineageos.settings.device.dac.ui.StatusPreference;
 import org.lineageos.settings.device.dac.utils.Constants;
 import org.lineageos.settings.device.dac.utils.DacStatus;
+import org.lineageos.settings.device.dac.utils.FilterCatalog;
 import org.lineageos.settings.device.dac.utils.QuadDAC;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import vendor.lge.hardware.audio.dac.control.V2_0.Feature;
 import vendor.lge.hardware.audio.dac.control.V2_0.IDacControl;
@@ -52,6 +57,11 @@ public class QuadDACPanelFragment extends PreferenceFragment
 
     private PreferenceCategory status_category;
     private StatusPreference status_details;
+
+    private FilterPlotPreference filter_plot; //Vmax
+    private Preference filter_designer;
+    private final ExecutorService plotWorker = Executors.newSingleThreadExecutor();
+    private int plotGeneration;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updateStatusRunnable = this::updateStatus;
@@ -89,10 +99,8 @@ public class QuadDACPanelFragment extends PreferenceFragment
 
                 if (set_dac_on) {
                     DacControlInterface.enable();
-                    enableExtraSettings();
                 } else {
                     DacControlInterface.disable();
-                    disableExtraSettings();
                 }
                 scheduleStatusUpdate();
                 SettingsSwitchProvider.notifyChanged(getContext(),
@@ -118,6 +126,10 @@ public class QuadDACPanelFragment extends PreferenceFragment
 
                     if (digital_filter == Constants.CUSTOM_FILTER)
                         DacControlInterface.setCustomFilterShape(DacControlInterface.getCustomFilterShape()); // re-push slot 3
+                    else
+                        androidx.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).edit()
+                                .putInt(FilterDesignerFragment.KEY_LAST_BUILTIN, digital_filter).apply();
+                    updateFilterPlot(digital_filter);
                     return true;
 
                 } else if (preference.getKey().equals(Constants.SOUND_PRESET_KEY)) {
@@ -154,7 +166,22 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getContext().getSystemService(AudioManager.class)
                 .registerAudioPlaybackCallback(playbackCallback, handler);
         updateStatus();
+        try { //Vmax: the filter designer can change the filter and the custom coefficients
+            if (filter_plot != null && filter_plot.isVisible()) {
+                int f = DacControlInterface.getDigitalFilter();
+                digital_filter_list.setValue(String.valueOf(f));
+                updateFilterPlot(f);
+            }
+        } catch (Exception e) {
+            Log.d(TAG, "onResume: " + e.toString());
+        }
         super.onResume();
+    }
+
+    @Override
+    public void onDestroy() {
+        plotWorker.shutdownNow();
+        super.onDestroy();
     }
 
     @Override
@@ -203,6 +230,9 @@ public class QuadDACPanelFragment extends PreferenceFragment
 
         digital_filter_list = (ListPreference) findPreference(Constants.DIGITAL_FILTER_KEY);
         digital_filter_list.setOnPreferenceChangeListener(this);
+        filter_plot = (FilterPlotPreference) findPreference("filter_plot");
+        filter_designer = findPreference("filter_designer");
+        filter_designer.setIntent(new Intent(getContext(), FilterDesignerActivity.class));
 
 
         mode_list = (ListPreference) findPreference(Constants.HIFI_MODE_KEY);
@@ -242,6 +272,8 @@ public class QuadDACPanelFragment extends PreferenceFragment
             if (DacControlInterface.getSupportedFeatures().contains(Feature.DigitalFilter)) {
                 digital_filter_list.setVisible(true);
                 digital_filter_list.setValue(String.valueOf(DacControlInterface.getDigitalFilter()));
+                filter_plot.setVisible(true);
+                filter_designer.setVisible(DacControlInterface.getSupportedFeatures().contains(Feature.CustomFilter));
             }
             if (DacControlInterface.getSupportedFeatures().contains(Feature.BalanceLeft)
                     && DacControlInterface.getSupportedFeatures().contains(Feature.BalanceRight)) {
@@ -265,16 +297,9 @@ public class QuadDACPanelFragment extends PreferenceFragment
         try {
             if (am.isWiredHeadsetOn()) {
                 quaddac_switch.setEnabled(true);
-                if (DacControlInterface.isEnabled()) {
-                    quaddac_switch.setChecked(true);
-                    enableExtraSettings();
-                } else {
-                    quaddac_switch.setChecked(false);
-                    disableExtraSettings();
-                }
+                quaddac_switch.setChecked(DacControlInterface.isEnabled());
             } else {
                 quaddac_switch.setEnabled(false);
-                disableExtraSettings();
                 if (DacControlInterface.isEnabled()) {
                     quaddac_switch.setChecked(true);
                 }
@@ -284,30 +309,23 @@ public class QuadDACPanelFragment extends PreferenceFragment
         }
     }
 
+    //Vmax: response of the selected filter (built-ins: datasheet approximations; custom: as loaded)
+    private void updateFilterPlot(int index) {
+        if (filter_plot == null || !filter_plot.isVisible()) return;
+        final int gen = ++plotGeneration;
+        plotWorker.execute(() -> {
+            FilterResponse r = FilterCatalog.forIndex(index);
+            handler.post(() -> {
+                if (gen == plotGeneration && isAdded())
+                    filter_plot.setResponse(r, FilterCatalog.isApproximation(index));
+            });
+        });
+    }
+
     private void updateMediaVolumeSteps(int steps) {
         media_volume_steps.setSummary(100 % steps == 0
                 ? getString(R.string.media_volume_steps_fine, steps, 100 / steps)
                 : getString(R.string.media_volume_steps_default, steps));
-    }
-
-    private void enableExtraSettings()
-    {
-        ArrayList<Integer> supportedFeatures = DacControlInterface.getSupportedFeatures();
-        digital_filter_list.setEnabled(true);
-        mode_list.setEnabled(true);
-        avc_volume.setEnabled(true);
-        balance_preference.setEnabled(true);
-        if(supportedFeatures.contains(Feature.SoundPreset))
-            sound_preset_list.setEnabled(true);
-    }
-
-    private void disableExtraSettings()
-    {
-        digital_filter_list.setEnabled(false);
-        mode_list.setEnabled(false);
-        avc_volume.setEnabled(false);
-        balance_preference.setEnabled(false);
-        sound_preset_list.setEnabled(false);
     }
 
     private class HeadsetPluggedFragmentReceiver extends BroadcastReceiver {
@@ -320,12 +338,9 @@ public class QuadDACPanelFragment extends PreferenceFragment
                 {
                     case 1: // Headset plugged in
                         quaddac_switch.setEnabled(true);
-                        if(quaddac_switch.isChecked())
-                            enableExtraSettings();
                         break;
                     case 0: // Headset unplugged
                         quaddac_switch.setEnabled(false);
-                        disableExtraSettings();
                         break;
                     default: break;
                 }

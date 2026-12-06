@@ -67,6 +67,15 @@
             app:entryValues="@array/digital_filter_entry_values"
             app:isPreferenceVisible="false" />
 
+        <org.lineageos.settings.device.dac.ui.FilterPlotPreference
+            app:key="filter_plot"
+            app:isPreferenceVisible="false" />
+
+        <Preference
+            app:key="filter_designer"
+            app:title="@string/filter_designer"
+            app:isPreferenceVisible="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

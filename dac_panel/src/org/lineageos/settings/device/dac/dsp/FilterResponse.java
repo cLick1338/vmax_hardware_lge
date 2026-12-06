@@ -3,7 +3,6 @@ package org.lineageos.settings.device.dac.dsp;
 
 public final class FilterResponse {
     public static final int OS = 8;
-    public static final double F20K = 20000.0 / 44100.0;
     private static final int NFFT = 1 << 15;
 
     public final double[] impulse; // at 8 fs, input-rate DC gain 1
@@ -12,7 +11,7 @@ public final class FilterResponse {
     public final double dcDb;      // level at DC
     public final double f3;        // -3 dB point
     public final double flatTo;    // first frequency more than 0.1 dB off the DC level
-    public final double atNyquist, at20k, image20k, worstImage; // dB relative to DC
+    public final double atNyquist;  // dB relative to DC
     public final double delay;     // main peak, input samples
     public final double preRing;   // strongest ringing before the main lobe, dB relative to the peak (-inf: none)
     public final double preRingLen; // input samples from the first ringing above -60 dB to the main lobe
@@ -38,11 +37,6 @@ public final class FilterResponse {
         while (k1 < db.length && Math.abs(db[k1]) <= 0.1) k1++;
         flatTo = (k1 - 1) * binFs;
         atNyquist = dbAt(0.5);
-        at20k = dbAt(F20K);
-        image20k = dbAt(1 - F20K);
-        double w = -999;
-        for (int k = 1; k <= 4; k++) w = Math.max(w, maxDb(k - F20K, Math.min(k + F20K, OS / 2.0)));
-        worstImage = w;
 
         int pk = 0;
         for (int i = 1; i < h8.length; i++) if (Math.abs(h8[i]) > Math.abs(h8[pk])) pk = i;
@@ -69,6 +63,13 @@ public final class FilterResponse {
             for (int p = 0; p < OS; p++) os = Math.max(os, acc[p] / fin - 1);
         }
         overshoot = os;
+    }
+
+    // strongest image of 0..20 kHz content (k fs +- 20 kHz, up to 4 fs), dB relative to DC
+    public double images(double rateHz) {
+        double f20 = Math.min(0.5, 20000 / rateHz), w = -999;
+        for (int k = 1; k <= OS / 2; k++) w = Math.max(w, maxDb(k - f20, Math.min(k + f20, OS / 2.0)));
+        return w;
     }
 
     public double dbAt(double f) {

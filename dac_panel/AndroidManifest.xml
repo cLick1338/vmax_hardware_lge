@@ -45,6 +45,12 @@
                 android:value="@string/summary_empty" />
         </activity>
 
+        <!-- Vmax: OSF filter designer, opened from the Quad DAC panel -->
+        <activity
+            android:name=".FilterDesignerActivity"
+            android:label="@string/filter_designer"
+            android:exported="false" />
+
         <!-- Vmax: dual speakers, right after the Quad DAC row (lower order = higher) -->
         <activity
             android:name=".DualSpeakersActivity"
