@@ -50,6 +50,7 @@ public class FilterPlotView extends View {
         refPaint.setColor(secondary);
         refPaint.setAlpha(140);
         refPaint.setStrokeWidth(1.5f * dp);
+        setLayerType(LAYER_TYPE_HARDWARE, null); // curves rasterised once, scrolling just moves the layer
     }
 
     public static int themeColor(Context c, int attr) {
@@ -63,18 +64,22 @@ public class FilterPlotView extends View {
         return themeColor(getContext(), attr);
     }
 
+    // rebinds pass the same values: skip the redraw so the layer is kept
     public void setData(FilterResponse main, FilterResponse ref) {
+        if (this.main == main && this.ref == ref) return;
         this.main = main;
         this.ref = ref;
         invalidate();
     }
 
     public void setMode(int mode) {
+        if (this.mode == mode) return;
         this.mode = mode;
         invalidate();
     }
 
     public void setRate(int rate) {
+        if (this.rate == rate) return;
         this.rate = rate;
         invalidate();
     }
