@@ -32,6 +32,9 @@ public class Constants {
     public static final long STATUS_SETTLE_DELAY_MS = 500;
     public static final long STATUS_STANDBY_DELAY_MS = 3500;
     public static final long TILE_POLL_WINDOW_MS = 30000;
+    public static final long TILE_EVENT_POLL_WINDOW_MS = 6000;
+    public static final long TILE_FAST_POLL_WINDOW_MS = 2500;
+    public static final long TILE_FAST_POLL_MS = 250;
     public static final long STATUS_POLL_MS = 1000;
 
     public static final int      CUSTOM_FILTER = 3; // DacControl filter index of the programmable slot

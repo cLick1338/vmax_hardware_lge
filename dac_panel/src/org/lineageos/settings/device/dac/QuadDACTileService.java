@@ -17,11 +17,14 @@ import android.util.Log;
 import org.lineageos.settings.device.dac.utils.Constants;
 import org.lineageos.settings.device.dac.utils.DacStatus;
 import org.lineageos.settings.device.dac.utils.QuadDAC;
+import org.lineageos.settings.device.dac.utils.TrackWatcher;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import vendor.lge.hardware.audio.dac.control.V2_1.OutputStatus;
 
 public class QuadDACTileService extends TileService {
 
@@ -39,6 +42,8 @@ public class QuadDACTileService extends TileService {
     private boolean readInFlight;
     private int pollGeneration;
     private long pollUntil;
+    private long fastPollUntil;
+    private TrackWatcher trackWatcher;
     private String lastSubtitle;
     private boolean subtitlePublished;
 
@@ -46,7 +51,7 @@ public class QuadDACTileService extends TileService {
             new AudioManager.AudioPlaybackCallback() {
         @Override
         public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> configs) {
-            scheduleSubtitleUpdate();
+            startFastPoll();
         }
     };
 
@@ -63,6 +68,7 @@ public class QuadDACTileService extends TileService {
     @Override
     public void onCreate() {
         super.onCreate();
+        trackWatcher = new TrackWatcher(this, handler, this::startFastPoll);
         getContentResolver().registerContentObserver(
                 SettingsSwitchProvider.checkedUri(SettingsSwitchProvider.KEY_QUAD_DAC),
                 false, switchObserver);
@@ -93,6 +99,7 @@ public class QuadDACTileService extends TileService {
         IntentFilter filter = new IntentFilter(Intent.ACTION_HEADSET_PLUG);
         registerReceiver(headsetPluggedTileReceiver, filter);
         getSystemService(AudioManager.class).registerAudioPlaybackCallback(playbackCallback, handler);
+        trackWatcher.start();
         listening = true;
         refreshTile();
         startPoll();
@@ -107,6 +114,7 @@ public class QuadDACTileService extends TileService {
         subtitlePublished = false;
         unregisterReceiver(headsetPluggedTileReceiver);
         getSystemService(AudioManager.class).unregisterAudioPlaybackCallback(playbackCallback);
+        trackWatcher.stop();
         handler.removeCallbacks(updateSubtitleRunnable);
     }
 
@@ -115,6 +123,7 @@ public class QuadDACTileService extends TileService {
         listening = false;
         stopPoll();
         getContentResolver().unregisterContentObserver(switchObserver);
+        trackWatcher.stop();
         handler.removeCallbacks(updateSubtitleRunnable);
         statusExecutor.shutdownNow();
         super.onDestroy();
@@ -135,16 +144,25 @@ public class QuadDACTileService extends TileService {
         }
     }
 
-    //Vmax: bounded, the tile can be left listening with the shade closed; playback changes have their own callback
+    //Vmax: bounded, the tile can be left listening with the shade closed; playback and track changes restart it
     private void startPoll() {
         pollUntil = SystemClock.uptimeMillis() + Constants.TILE_POLL_WINDOW_MS;
+        schedulePoll();
+    }
+
+    //Vmax: the DAC switches rate up to ~1.5 s after a track change and goes to standby ~3 s after a stop
+    private void startFastPoll() {
+        long now = SystemClock.uptimeMillis();
+        fastPollUntil = now + Constants.TILE_FAST_POLL_WINDOW_MS;
+        pollUntil = Math.max(pollUntil, now + Constants.TILE_EVENT_POLL_WINDOW_MS);
         schedulePoll();
     }
 
     private void schedulePoll() {
         handler.removeCallbacks(pollSubtitleRunnable);
         if (shouldPoll())
-            handler.postDelayed(pollSubtitleRunnable, 1000);
+            handler.postDelayed(pollSubtitleRunnable, SystemClock.uptimeMillis() < fastPollUntil
+                    ? Constants.TILE_FAST_POLL_MS : Constants.STATUS_POLL_MS);
         else
             stopPoll();
     }
@@ -161,7 +179,8 @@ public class QuadDACTileService extends TileService {
         final int generation = pollGeneration;
         readInFlight = true;
         statusExecutor.execute(() -> {
-            String subtitle = getSubtitle();
+            OutputStatus status = readStatus();
+            String subtitle = getSubtitle(status);
             handler.post(() -> {
                 readInFlight = false;
                 if (generation != pollGeneration)
@@ -171,7 +190,10 @@ public class QuadDACTileService extends TileService {
                     return;
                 }
                 Tile tile = getQsTile();
-                if (tile != null && tile.getState() == Tile.STATE_ACTIVE)
+                // The DAC idles briefly between tracks, don't flash Standby for it
+                boolean trackGap = DacStatus.isSettling(status)
+                        && SystemClock.uptimeMillis() < fastPollUntil;
+                if (!trackGap && tile != null && tile.getState() == Tile.STATE_ACTIVE)
                     publishSubtitle(tile, subtitle);
                 schedulePoll();
             });
@@ -212,15 +234,19 @@ public class QuadDACTileService extends TileService {
         handler.postDelayed(updateSubtitleRunnable, Constants.STATUS_STANDBY_DELAY_MS);
     }
 
-    private String getSubtitle() {
-        // Nothing plugged in: the DAC powers up on the next plug
-        if (!isPlugged())
-            return getResources().getString(R.string.dac_tile_powered_off);
+    private OutputStatus readStatus() {
         try {
-            return DacStatus.tileSubtitle(this, DacControlInterface.getOutputStatus());
+            return DacControlInterface.getOutputStatus();
         } catch(Exception e) {
             return null;
         }
+    }
+
+    private String getSubtitle(OutputStatus status) {
+        // Nothing plugged in: the DAC powers up on the next plug
+        if (!isPlugged())
+            return getResources().getString(R.string.dac_tile_powered_off);
+        return DacStatus.tileSubtitle(this, status);
     }
 
     private void updateSubtitle()
@@ -228,7 +254,7 @@ public class QuadDACTileService extends TileService {
         Tile quaddactile = getQsTile();
         if (quaddactile == null || quaddactile.getState() != Tile.STATE_ACTIVE)
             return;
-        publishSubtitle(quaddactile, getSubtitle());
+        publishSubtitle(quaddactile, getSubtitle(readStatus()));
     }
 
     private void setTileActive()
@@ -236,7 +262,7 @@ public class QuadDACTileService extends TileService {
         Tile quaddactile = getQsTile();
         quaddactile.setState(Tile.STATE_ACTIVE);
         quaddactile.setLabel(getResources().getString(R.string.quad_dac_tile));
-        lastSubtitle = getSubtitle();
+        lastSubtitle = getSubtitle(readStatus());
         subtitlePublished = true;
         quaddactile.setSubtitle(lastSubtitle);
 	    quaddactile.updateTile();
