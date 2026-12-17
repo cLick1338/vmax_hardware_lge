@@ -67,7 +67,7 @@
     <string name="dac_output_hifi_osf_bypass">Hi-Fi DAC, <xliff:g id="rate" example="384 kHz">%1$s</xliff:g> / <xliff:g id="bits" example="24">%2$d</xliff:g>-bit, OSF bypass</string>
     <string name="dac_output_hifi_dop">Hi-Fi DAC, DSD over PCM (DoP<xliff:g id="dop" example="64">%1$d</xliff:g>)</string>
     <string name="dac_output_idle">Hi-Fi DAC, playback stopped</string>
-    <string name="dac_output_standby">Standby, switches to the Hi-Fi DAC when playback starts</string>
+    <string name="dac_output_standby">Standby</string>
     <string name="dac_output_bypass">Headphone codec, DAC bypassed</string>
     <string name="dac_output_off">DAC powered off</string>
     <string name="dac_impedance"><xliff:g id="ohms" example="32">%1$d</xliff:g> Ω</string>
