@@ -83,6 +83,7 @@ public class SettingsSwitchProvider extends ContentProvider {
                     QuadDAC.enable();
                 else
                     QuadDAC.disable();
+                notifyChanged(getContext(), key); // QS tile
                 return true;
             } catch (Exception e) {
                 Log.w(TAG, "DAC toggle: " + e);

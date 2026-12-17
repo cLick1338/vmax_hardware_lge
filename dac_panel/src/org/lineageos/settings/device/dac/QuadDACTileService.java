@@ -4,10 +4,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
 import android.media.AudioManager;
 import android.media.AudioPlaybackConfiguration;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.util.Log;
@@ -36,6 +38,7 @@ public class QuadDACTileService extends TileService {
     private boolean listening;
     private boolean readInFlight;
     private int pollGeneration;
+    private long pollUntil;
     private String lastSubtitle;
     private boolean subtitlePublished;
 
@@ -46,6 +49,24 @@ public class QuadDACTileService extends TileService {
             scheduleSubtitleUpdate();
         }
     };
+
+    //Vmax: SystemUI can keep the tile listening across an unlock, so toggles made elsewhere need their own signal
+    private final ContentObserver switchObserver = new ContentObserver(handler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            refreshTile();
+            if (listening)
+                scheduleSubtitleUpdate();
+        }
+    };
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        getContentResolver().registerContentObserver(
+                SettingsSwitchProvider.checkedUri(SettingsSwitchProvider.KEY_QUAD_DAC),
+                false, switchObserver);
+    }
 
     @Override
     public void onClick() {
@@ -74,7 +95,7 @@ public class QuadDACTileService extends TileService {
         getSystemService(AudioManager.class).registerAudioPlaybackCallback(playbackCallback, handler);
         listening = true;
         refreshTile();
-        schedulePoll();
+        startPoll();
     }
 
     @Override
@@ -93,6 +114,7 @@ public class QuadDACTileService extends TileService {
     public void onDestroy() {
         listening = false;
         stopPoll();
+        getContentResolver().unregisterContentObserver(switchObserver);
         handler.removeCallbacks(updateSubtitleRunnable);
         statusExecutor.shutdownNow();
         super.onDestroy();
@@ -104,13 +126,19 @@ public class QuadDACTileService extends TileService {
     }
 
     private boolean shouldPoll() {
-        if (!listening || !isPlugged())
+        if (!listening || SystemClock.uptimeMillis() > pollUntil || !isPlugged())
             return false;
         try {
             return DacControlInterface.isEnabled();
         } catch(Exception e) {
             return false;
         }
+    }
+
+    //Vmax: bounded, the tile can be left listening with the shade closed; playback changes have their own callback
+    private void startPoll() {
+        pollUntil = SystemClock.uptimeMillis() + Constants.TILE_POLL_WINDOW_MS;
+        schedulePoll();
     }
 
     private void schedulePoll() {
@@ -212,7 +240,7 @@ public class QuadDACTileService extends TileService {
         subtitlePublished = true;
         quaddactile.setSubtitle(lastSubtitle);
 	    quaddactile.updateTile();
-        schedulePoll();
+        startPoll();
     }
 
     private void setTileInactive()
