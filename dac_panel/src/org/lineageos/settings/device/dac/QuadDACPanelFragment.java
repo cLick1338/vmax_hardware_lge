@@ -10,6 +10,7 @@ import android.media.AudioPlaybackConfiguration;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import androidx.preference.Preference;
@@ -32,6 +33,7 @@ import org.lineageos.settings.device.dac.utils.Constants;
 import org.lineageos.settings.device.dac.utils.DacStatus;
 import org.lineageos.settings.device.dac.utils.FilterCatalog;
 import org.lineageos.settings.device.dac.utils.QuadDAC;
+import org.lineageos.settings.device.dac.utils.TrackWatcher;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,12 +68,15 @@ public class QuadDACPanelFragment extends PreferenceFragment
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updateStatusRunnable = this::updateStatus;
+    private TrackWatcher trackWatcher; //Vmax
+    private long statusPollUntil;
+    private long statusFastPollUntil;
 
     private final AudioManager.AudioPlaybackCallback playbackCallback =
             new AudioManager.AudioPlaybackCallback() {
         @Override
         public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> configs) {
-            scheduleStatusUpdate();
+            startStatusPoll();
         }
     };
 
@@ -91,6 +96,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         headsetPluggedFragmentReceiver = new HeadsetPluggedFragmentReceiver();
+        trackWatcher = new TrackWatcher(getContext(), handler, this::startStatusPoll);
         try {
             DacControlInterface.initialize();
         } catch(Exception e) {
@@ -175,6 +181,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getActivity().registerReceiver(headsetPluggedFragmentReceiver, filter);
         getContext().getSystemService(AudioManager.class)
                 .registerAudioPlaybackCallback(playbackCallback, handler);
+        trackWatcher.start();
         getContext().getContentResolver().registerContentObserver(
                 SettingsSwitchProvider.checkedUri(SettingsSwitchProvider.KEY_QUAD_DAC),
                 false, switchObserver);
@@ -203,6 +210,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getActivity().unregisterReceiver(headsetPluggedFragmentReceiver);
         getContext().getSystemService(AudioManager.class)
                 .unregisterAudioPlaybackCallback(playbackCallback);
+        trackWatcher.stop();
         getContext().getContentResolver().unregisterContentObserver(switchObserver);
         handler.removeCallbacks(updateStatusRunnable);
         super.onPause();
@@ -223,17 +231,32 @@ public class QuadDACPanelFragment extends PreferenceFragment
         handler.postDelayed(updateStatusRunnable, Constants.STATUS_STANDBY_DELAY_MS);
     }
 
+    //Vmax: read quickly for a few seconds after a track or playback change, then stop
+    private void startStatusPoll() {
+        long now = SystemClock.uptimeMillis();
+        statusFastPollUntil = now + Constants.TRACK_FAST_POLL_WINDOW_MS;
+        statusPollUntil = now + Constants.TRACK_POLL_WINDOW_MS;
+        handler.removeCallbacks(updateStatusRunnable);
+        handler.postDelayed(updateStatusRunnable, Constants.TRACK_FAST_POLL_MS);
+    }
+
     private void updateStatus() {
         if (status_category == null || !status_category.isVisible())
             return;
         try {
             OutputStatus status = DacControlInterface.getOutputStatus();
-            status_details.setStatus(
-                    DacStatus.output(getContext(), status, DacControlInterface.isEnabled()),
-                    DacStatus.headphones(getContext(), status, DacControlInterface.getDACMode()));
-            if (DacStatus.isSettling(status)) {
+            long now = SystemClock.uptimeMillis();
+            boolean fast = now < statusFastPollUntil;
+            // The DAC idles briefly between tracks, don't flash that
+            if (!fast || !DacStatus.isSettling(status)) {
+                status_details.setStatus(
+                        DacStatus.output(getContext(), status, DacControlInterface.isEnabled()),
+                        DacStatus.headphones(getContext(), status, DacControlInterface.getDACMode()));
+            }
+            if (now < statusPollUntil || DacStatus.isSettling(status)) {
                 handler.removeCallbacks(updateStatusRunnable);
-                handler.postDelayed(updateStatusRunnable, Constants.STATUS_POLL_MS);
+                handler.postDelayed(updateStatusRunnable,
+                        fast ? Constants.TRACK_FAST_POLL_MS : Constants.STATUS_POLL_MS);
             }
         } catch (Exception e) {
             Log.d(TAG, "updateStatus: " + e.toString());

@@ -150,11 +150,10 @@ public class QuadDACTileService extends TileService {
         schedulePoll();
     }
 
-    //Vmax: the DAC switches rate up to ~1.5 s after a track change and goes to standby ~3 s after a stop
     private void startFastPoll() {
         long now = SystemClock.uptimeMillis();
-        fastPollUntil = now + Constants.TILE_FAST_POLL_WINDOW_MS;
-        pollUntil = Math.max(pollUntil, now + Constants.TILE_EVENT_POLL_WINDOW_MS);
+        fastPollUntil = now + Constants.TRACK_FAST_POLL_WINDOW_MS;
+        pollUntil = Math.max(pollUntil, now + Constants.TRACK_POLL_WINDOW_MS);
         schedulePoll();
     }
 
@@ -162,7 +161,7 @@ public class QuadDACTileService extends TileService {
         handler.removeCallbacks(pollSubtitleRunnable);
         if (shouldPoll())
             handler.postDelayed(pollSubtitleRunnable, SystemClock.uptimeMillis() < fastPollUntil
-                    ? Constants.TILE_FAST_POLL_MS : Constants.STATUS_POLL_MS);
+                    ? Constants.TRACK_FAST_POLL_MS : Constants.STATUS_POLL_MS);
         else
             stopPoll();
     }
