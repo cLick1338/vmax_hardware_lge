@@ -50,8 +50,6 @@ public class QuadDACTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
-        if (!isPlugged())
-            return;
         try {
             if (DacControlInterface.isEnabled()) {
                 DacControlInterface.disable();
@@ -165,14 +163,11 @@ public class QuadDACTileService extends TileService {
         return getSystemService(AudioManager.class).isWiredHeadsetOn();
     }
 
-    // No sticky plug broadcast after boot when unplugged, so set the state from the current plug state
     private void refreshTile() {
         if (getQsTile() == null)
             return;
         if (!DacControlInterface.dac_service_available) {
             setTileUnavailable();
-        } else if (!isPlugged()) {
-            setTileUnplugged();
         } else {
             try {
                 if (DacControlInterface.isEnabled())
@@ -190,6 +185,9 @@ public class QuadDACTileService extends TileService {
     }
 
     private String getSubtitle() {
+        // Nothing plugged in: the DAC powers up on the next plug
+        if (!isPlugged())
+            return getResources().getString(R.string.dac_tile_powered_off);
         try {
             return DacStatus.tileSubtitle(this, DacControlInterface.getOutputStatus());
         } catch(Exception e) {
@@ -231,29 +229,13 @@ public class QuadDACTileService extends TileService {
 
     private void setTileUnavailable()
     {
-        setTileUnavailable(null);
-    }
-
-    // Nothing plugged in: say whether the DAC will power up on the next plug
-    private void setTileUnplugged()
-    {
-        boolean enabled = false;
-        try {
-            enabled = DacControlInterface.isEnabled();
-        } catch(Exception e) {}
-        setTileUnavailable(getResources().getString(
-                enabled ? R.string.dac_tile_powered_off : R.string.dac_tile_off));
-    }
-
-    private void setTileUnavailable(String subtitle)
-    {
         stopPoll();
         Tile quaddactile = getQsTile();
         quaddactile.setState(Tile.STATE_UNAVAILABLE);
         quaddactile.setLabel(getResources().getString(R.string.quad_dac_tile));
-        lastSubtitle = subtitle;
+        lastSubtitle = null;
         subtitlePublished = true;
-        quaddactile.setSubtitle(subtitle);
+        quaddactile.setSubtitle(null);
 	    quaddactile.updateTile();
     }
 
@@ -261,28 +243,9 @@ public class QuadDACTileService extends TileService {
 
         @Override
         public void onReceive(Context context, Intent intent) {
-            if(!DacControlInterface.dac_service_available) {
-                setTileUnavailable();
-                return;
-            }
             if (intent.getAction().equals(Intent.ACTION_HEADSET_PLUG)) {
-                int state = intent.getIntExtra("state", -1);
-                switch(state)
-                {
-                    case 1: // Headset plugged in
-                        try {
-                            if (DacControlInterface.isEnabled()) {
-                                setTileActive();
-                            } else {
-                                setTileInactive();
-                            }
-                        } catch(Exception e) {}
-                        break;
-                    case 0: // Headset unplugged
-                        setTileUnplugged();
-                        break;
-                    default: break;
-                }
+                refreshTile();
+                scheduleSubtitleUpdate();
             }
         }
     }

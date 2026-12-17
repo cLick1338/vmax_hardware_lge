@@ -5,7 +5,6 @@ import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
-import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Binder;
 import android.os.Bundle;
@@ -77,9 +76,7 @@ public class SettingsSwitchProvider extends ContentProvider {
             return true;
         }
         if (KEY_QUAD_DAC.equals(key)) {
-            // Same rule as the panel's switch: only with wired headphones plugged in
-            if (!getContext().getSystemService(AudioManager.class).isWiredHeadsetOn())
-                return false;
+            // Fine without headphones: the HAL applies it on the next wired routing
             try {
                 QuadDAC.initialize();
                 if (checked)

@@ -81,7 +81,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
     private final ContentObserver switchObserver = new ContentObserver(handler) {
         @Override
         public void onChange(boolean selfChange) {
-            updateSwitch(isPlugged());
+            updateSwitch();
             scheduleStatusUpdate();
         }
     };
@@ -178,7 +178,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getContext().getContentResolver().registerContentObserver(
                 SettingsSwitchProvider.checkedUri(SettingsSwitchProvider.KEY_QUAD_DAC),
                 false, switchObserver);
-        updateSwitch(isPlugged());
+        updateSwitch();
         updateStatus();
         try { //Vmax: the filter designer can change the filter and the custom coefficients
             if (filter_plot != null && filter_plot.isVisible()) {
@@ -208,13 +208,8 @@ public class QuadDACPanelFragment extends PreferenceFragment
         super.onPause();
     }
 
-    private boolean isPlugged() {
-        return getContext().getSystemService(AudioManager.class).isWiredHeadsetOn();
-    }
-
     //Vmax: always show the DAC's real state, plugged or not
-    private void updateSwitch(boolean plugged) {
-        quaddac_switch.setEnabled(plugged);
+    private void updateSwitch() {
         try {
             quaddac_switch.setChecked(DacControlInterface.isEnabled());
         } catch (Exception e) {
@@ -321,7 +316,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
             Log.d(TAG, "addPreferencesFromResource: " + e.toString());
         }
 
-        updateSwitch(isPlugged());
+        updateSwitch();
     }
 
     //Vmax: response of the selected filter (built-ins: datasheet approximations; custom: as loaded)
@@ -348,17 +343,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent.getAction().equals(Intent.ACTION_HEADSET_PLUG)) {
-                int state = intent.getIntExtra("state", -1);
-                switch(state)
-                {
-                    case 1: // Headset plugged in
-                        updateSwitch(true);
-                        break;
-                    case 0: // Headset unplugged
-                        updateSwitch(false);
-                        break;
-                    default: break;
-                }
                 scheduleStatusUpdate();
             }
         }
