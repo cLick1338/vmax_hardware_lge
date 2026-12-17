@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
 import android.media.AudioManager;
 import android.media.AudioPlaybackConfiguration;
 import android.os.Bundle;
@@ -75,6 +76,15 @@ public class QuadDACPanelFragment extends PreferenceFragment
     };
 
     private HeadsetPluggedFragmentReceiver headsetPluggedFragmentReceiver;
+
+    //Vmax: the QS tile can toggle the DAC while the panel is open
+    private final ContentObserver switchObserver = new ContentObserver(handler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            updateSwitch(isPlugged());
+            scheduleStatusUpdate();
+        }
+    };
 
     private IDacControl dac;
 
@@ -165,6 +175,10 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getActivity().registerReceiver(headsetPluggedFragmentReceiver, filter);
         getContext().getSystemService(AudioManager.class)
                 .registerAudioPlaybackCallback(playbackCallback, handler);
+        getContext().getContentResolver().registerContentObserver(
+                SettingsSwitchProvider.checkedUri(SettingsSwitchProvider.KEY_QUAD_DAC),
+                false, switchObserver);
+        updateSwitch(isPlugged());
         updateStatus();
         try { //Vmax: the filter designer can change the filter and the custom coefficients
             if (filter_plot != null && filter_plot.isVisible()) {
@@ -189,8 +203,23 @@ public class QuadDACPanelFragment extends PreferenceFragment
         getActivity().unregisterReceiver(headsetPluggedFragmentReceiver);
         getContext().getSystemService(AudioManager.class)
                 .unregisterAudioPlaybackCallback(playbackCallback);
+        getContext().getContentResolver().unregisterContentObserver(switchObserver);
         handler.removeCallbacks(updateStatusRunnable);
         super.onPause();
+    }
+
+    private boolean isPlugged() {
+        return getContext().getSystemService(AudioManager.class).isWiredHeadsetOn();
+    }
+
+    //Vmax: always show the DAC's real state, plugged or not
+    private void updateSwitch(boolean plugged) {
+        quaddac_switch.setEnabled(plugged);
+        try {
+            quaddac_switch.setChecked(DacControlInterface.isEnabled());
+        } catch (Exception e) {
+            Log.d(TAG, "updateSwitch: " + e.toString());
+        }
     }
 
     private void scheduleStatusUpdate() {
@@ -220,8 +249,6 @@ public class QuadDACPanelFragment extends PreferenceFragment
     public void addPreferencesFromResource(int preferencesResId) {
         super.addPreferencesFromResource(preferencesResId);
         // Initialize preferences
-        AudioManager am = getContext().getSystemService(AudioManager.class);
-
         quaddac_switch = (SwitchPreference) findPreference(Constants.DAC_SWITCH_KEY);
         quaddac_switch.setOnPreferenceChangeListener(this);
 
@@ -294,19 +321,7 @@ public class QuadDACPanelFragment extends PreferenceFragment
             Log.d(TAG, "addPreferencesFromResource: " + e.toString());
         }
 
-        try {
-            if (am.isWiredHeadsetOn()) {
-                quaddac_switch.setEnabled(true);
-                quaddac_switch.setChecked(DacControlInterface.isEnabled());
-            } else {
-                quaddac_switch.setEnabled(false);
-                if (DacControlInterface.isEnabled()) {
-                    quaddac_switch.setChecked(true);
-                }
-            }
-        } catch (Exception e) {
-            Log.d(TAG, "addPreferencesFromResource2: " + e.toString());
-        }
+        updateSwitch(isPlugged());
     }
 
     //Vmax: response of the selected filter (built-ins: datasheet approximations; custom: as loaded)
@@ -337,10 +352,10 @@ public class QuadDACPanelFragment extends PreferenceFragment
                 switch(state)
                 {
                     case 1: // Headset plugged in
-                        quaddac_switch.setEnabled(true);
+                        updateSwitch(true);
                         break;
                     case 0: // Headset unplugged
-                        quaddac_switch.setEnabled(false);
+                        updateSwitch(false);
                         break;
                     default: break;
                 }

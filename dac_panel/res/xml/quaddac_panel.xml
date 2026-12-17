@@ -6,6 +6,7 @@
 
     <SwitchPreference
         app:key="quaddac_switch"
+        app:persistent="false"
         app:summaryOn="@string/quad_dac_on"
         app:summaryOff="@string/quad_dac_off"
         app:title="@string/quad_dac"

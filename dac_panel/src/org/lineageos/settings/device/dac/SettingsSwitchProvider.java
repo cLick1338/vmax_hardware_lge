@@ -30,8 +30,11 @@ public class SettingsSwitchProvider extends ContentProvider {
     private static final String EXTRA_ERROR = "set_checked_error";
 
     public static void notifyChanged(Context context, String key) {
-        context.getContentResolver().notifyChange(
-                Uri.parse("content://" + AUTHORITY + "/" + METHOD_IS_CHECKED + "/" + key), null);
+        context.getContentResolver().notifyChange(checkedUri(key), null);
+    }
+
+    public static Uri checkedUri(String key) {
+        return Uri.parse("content://" + AUTHORITY + "/" + METHOD_IS_CHECKED + "/" + key);
     }
 
     @Override
